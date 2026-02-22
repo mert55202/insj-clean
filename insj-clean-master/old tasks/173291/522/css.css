@@ -1,0 +1,287 @@
+.ins-preview-wrapper .inline-resolution {
+    width: 100% !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    max-width: 100% !important;
+    background-position: center center !important;
+    background-repeat: no-repeat !important;
+    background-size: cover !important;
+}
+
+.ins-preview-wrapper #ins.ins-progress-radius-purchase-trigger {
+    padding: 24px;
+    text-align: center;
+    box-sizing: border-box;
+    width: 100%;
+    background-size: contain;
+    display: block;
+}
+
+.ins-preview-wrapper #ins-purchase-trigger a:hover {
+    color: unset;
+}
+
+#template-container #ins-purchase-trigger .ins-left-amount {
+    color: #0A2ECC !important;
+}
+
+.ins-preview-wrapper #ins-purchase-trigger .ins-left-amount {
+    display: inline-block;
+    color: inherit !important;
+    border: none;
+    padding: 0;
+    margin: 0;
+}
+
+.ins-preview-wrapper .ins-purchase-trigger-text,
+.ins-preview-wrapper .ins-purchase-success-text,
+.ins-preview-wrapper .ins-purchase-trigger-inner {
+    display: inline-block !important;
+}
+
+.ins-preview-wrapper .ins-purchase-trigger-text {
+    font-family: 'Open Sans', sans-serif;
+    font-size: 12px;
+    line-height: 19px !important;
+    color: #2c3546;
+    margin-top: 4px;
+    width: 100%;
+    text-align: center;
+}
+
+.ins-preview-wrapper .ins-purchase-success-text > div {
+    font-size: 12px;
+    text-align: center;
+}
+
+.ins-preview-wrapper a,
+.ins-preview-wrapper .element-text *,
+.ins-preview-wrapper .ins-purchase-trigger-text * {
+    font-size: inherit;
+    line-height: inherit;
+    color: inherit;
+    text-decoration: inherit;
+}
+.ins-preview-wrapper .ins-purchase-success-text a  {
+    display: block;
+}
+
+.ins-preview-wrapper .ins-bar-holder.ins-generated .ins-bar {
+    width: 0;
+    max-width: 100%;
+    height: 4px;
+    border-radius: 5px !important;
+    display: inherit;
+    -webkit-transition: all 1s ease-out;
+    -moz-transition: all 1s ease-out;
+    -ms-transition: all 1s ease-out;
+    -o-transition: all 1s ease-out;
+    transition: all 1s ease-out;
+}
+
+.ins-preview-wrapper #wrap-progress-bar-1497441391912 .ins-bar {
+    background-color: #{{Default Progress Fill}};
+}
+
+.ins-preview-wrapper #wrap-progress-bar-1497441391913 .ins-bar {
+    width: 100%;
+    background-color: #{{Success Progress Fill}};
+}
+
+.ins-preview-wrapper .ins-purchase-trigger-progress-bar {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+    height: 16px;
+    margin-bottom: 16px;
+}
+
+.ins-preview-wrapper .ins-thresholds-container.ins-hide-bar,
+.ins-preview-wrapper .ins-purchase-trigger-progress-bar.ins-hide-bar {
+    height: 0;
+    visibility: hidden;
+}
+
+.ins-preview-wrapper .ins-purchase-trigger-progress-bar > .ins-element-content {
+    max-width: 500px;
+    width: 100%;
+}
+
+.ins-preview-wrapper .ins-purchase-trigger-progress-bar .ins-bar-holder {
+    width: 100%;
+    border-radius: 5px !important;
+    height: 4px;
+    background-color: #{{Fill}};
+}
+
+.ins-preview-wrapper .ins-slider {
+    width: 100%;
+    overflow: hidden;
+}
+
+.ins-preview-wrapper .ins-slider-container {
+    display: flex !important;
+    justify-content: center;
+    overflow: hidden;
+    transform: translate3d(0,0,0);
+    -webkit-transition: transform 0.5s ease;
+    -moz-transition: transform 0.5s ease-in;
+    -ms-transition: transform 0.5s ease-in;
+    -o-transition: transform 0.5s ease-in;
+    transition: transform 0.5s ease-in;
+}
+
+.ins-preview-wrapper .ins-rtl-content {
+    float: right !important;
+}
+
+.ins-preview-wrapper .ins-slider-page {
+    float: left;
+    position: relative;
+}
+
+.ins-preview-wrapper .ins-purchase-header {
+    margin: 0;
+    color: #0A2ECC !important;
+    width: 100%;
+    float: right;
+    display: #{{Show Title}} !important;
+}
+
+.ins-preview-wrapper .ins-purchase-progress-title {
+    font-weight: 700;
+    display: #{{Show Title}} !important;
+}
+
+.ins-preview-wrapper .ins-thresholds-container > div {
+    width: 100%;
+    max-width: 500px;
+    position: relative;
+}
+
+.ins-preview-wrapper .ins-progress-radius {
+    width: 16px;
+    height: 16px;
+    float: right;
+    position: absolute;
+    /* z-index: 9999; OPT-168411 */
+     z-index: 79; /* OPT-168411 */
+    border-radius: 100px !important;
+    border: #{{Border Width}}px solid #{{Border Color}} !important;
+    background-color: #{{Inactive Fill}};
+    /* OPT-169417 START */
+    left: 0;
+    transition: left 1s ease-out;
+    /* OPT-169417 END */
+}
+
+.ins-preview-wrapper .ins-progress-radius:last-child {
+    right: 0;
+}
+
+.ins-preview-wrapper[dir="rtl"] .ins-progress-radius:last-child {
+    right: auto;
+    left: 0;
+}
+
+.ins-preview-wrapper .ins-progress-radius.ins-progress-active {
+    background-color: #{{Active Fill}};
+}
+
+.ins-preview-wrapper .ins-progress-radius:not(:last-child) {
+    margin-right: 52px;
+}
+
+.ins-preview-wrapper .ins-success-progress-radius {
+    position: absolute;
+    /* z-index: 9999; OPT-168411 */
+    z-index: 79; /* OPT-168411 */
+    width: 16px;
+    height: 16px;
+    margin: 0 auto;
+    border-radius: 100px !important;
+    border: #{{Success Border Width}}px solid #{{Success Border Color}};
+    background-color: #{{Success Fill}};
+}
+
+.ins-preview-wrapper .ins-thresholds-row:nth-child(1) .ins-success-progress-radius {
+    left: calc(25% - 16px);
+    display: none !important;
+}
+
+.ins-preview-wrapper .ins-thresholds-row:nth-child(2) .ins-success-progress-radius {
+    left: calc(50% - 16px);
+}
+
+.ins-preview-wrapper .ins-thresholds-row:nth-child(3) .ins-success-progress-radius {
+    left: calc(75% - 16px);
+}
+
+.ins-preview-wrapper .ins-thresholds-row:last-child .ins-success-progress-radius {
+    right: 0 !important;
+    left: unset !important;
+}
+
+.ins-preview-wrapper .ins-element-image {
+    float: left;
+    width: 42px;
+    height: 42px;
+    display: #{{Add Image}} !important;
+}
+
+.ins-preview-wrapper .ins-element-image-container {
+    width: 42px;
+    height: 42px;
+    object-fit: cover;
+    display: #{{Add Image}} !important;
+}
+
+.ins-preview-wrapper .ins-element-image-container * {
+    object-fit: inherit;
+}
+
+.ins-preview-wrapper .ins-element-image-container img {
+    width: 100%;
+    height: 100%;
+}
+
+.ins-preview-wrapper .ins-progress-text-container {
+    position: relative;
+    width: 100% !important;
+    overflow: hidden;
+    padding: 1px 0;
+}
+
+.ins-preview-wrapper .ins-progress-text-row {
+    width: 1500px;
+    display: block;
+    height: auto;
+    transform: translateX(0px);
+}
+
+.ins-preview-wrapper .ins-text-container {
+    float: left;
+    position: relative;
+    width: 300px !important;
+    margin-right: 42px;
+}
+
+.ins-preview-wrapper[dir="rtl"] .ins-progress-text-row {
+    display: flex;
+}
+
+.ins-preview-wrapper[dir="rtl"] .ins-text-container {
+    margin-right: 0;
+    margin-left: 64px;
+}
+
+.ins-preview-wrapper .ins-thresholds-container {
+    width: 100%;
+    display: flex !important;
+    justify-content: center;
+}
+
+.ins-preview-wrapper .ins-thresholds-row {
+    position: relative;
+}

@@ -1,0 +1,763 @@
+.ins-mini-view-title-wrapper,
+.ins-detailed-view-header,
+.ins-versus-product-details {
+    font-family: "Open Sans", sans-serif;
+}
+
+.ins-versus-main-wrapper * {
+    font-size: inherit;
+}
+
+.ins-versus-main-wrapper a {
+    color: inherit !important;
+    font-weight: inherit !important;
+    font-style: inherit !important;
+    font-size: inherit !important;
+    text-align: inherit !important;
+}
+
+.ins-versus-main-wrapper ul {
+    margin: 0 !important;
+    padding: 0 !important;
+    -webkit-transition: transform 0.5s ease;
+    -moz-transition: transform 0.5s ease-in;
+    -ms-transition: transform 0.5s ease-in;
+    -o-transition: transform 0.5s ease-in;
+    transition: transform 0.5s ease-in;
+}
+
+.ins-versus-main-wrapper .ins-mini-view-container {
+    box-shadow: 0 2px 15px 0 rgba(0, 0, 0, 0.5);
+    background-color: #ffffff;
+    border: solid 2px #{{Fill}};
+    width: 59px !important;
+    -webkit-transition: all .5s ease;
+    -moz-transition: all .5s ease;
+    -ms-transition: all .5s ease;
+    -o-transition: all .5s ease;
+    transition: all .5s ease;
+    direction: ltr !important;
+    min-width: 59px !important;
+}
+
+.ins-versus-main-wrapper.ins-versus-right .ins-mini-view-container {
+    float: left;
+    margin-right: -82px;
+}
+
+.ins-versus-main-wrapper.ins-versus-right .ins-mini-view-container.active {
+    margin-right: 0 !important;
+}
+
+.ins-versus-main-wrapper.ins-versus-left .ins-mini-view-container {
+    float: right;
+    margin-left: -82px;
+}
+
+.ins-versus-main-wrapper.ins-versus-left .ins-mini-view-container.active {
+    margin-left: 0 !important;
+}
+
+.ins-mini-view-container.active {
+    -webkit-transition: all .9s ease !important;
+    -moz-transition: all .9s ease !important;
+    -ms-transition: all .9s ease !important;
+    -o-transition: all .9s ease !important;
+    transition: all .9s ease !important;
+}
+
+.ins-mini-view-products-wrapper {
+    width: 100%;
+    background-color: #{{Background Color}};
+    position: relative;
+}
+
+/*versus title start*/
+.ins-mini-view-title-wrapper {
+    display: #{{Mini View Title}} !important;
+}
+
+.ins-mini-view-container .ins-mini-view-title-inner {
+    text-align: center;
+    font-size: 11px;
+    line-height: 17px;
+    color: #fff;
+    font-weight: 700;
+    font-style: normal;
+    /* height: 42px !important; OPT-158987 */
+    background: #{{Fill}};
+    padding: 2px 0; /* OPT-158987*/
+}
+
+.ins-mini-view-image-wrapper {
+    display: #{{Mini View Image}} !important;
+    align-items: center;
+    justify-content: center;
+    background: #{{Fill}};
+    height: 42px;
+    width: 100%;
+    overflow: hidden;
+}
+
+.ins-mini-view-image-wrapper img {
+    width: 100%;
+    height: 100%;
+    padding: 0 10px !important;
+}
+
+.ins-detailed-view-title-wrapper {
+    white-space: nowrap;
+    overflow: hidden;
+}
+
+.ins-detailed-view-title-wrapper .ins-element-content {
+    color: #fff;
+    font-weight: 700;
+    font-style: normal;
+    text-align: left;
+    font-size: 16px;
+}
+/*versus title end*/
+
+.ins-mini-view-products-inner {
+    width: 37px;
+    height: 159px; /* OPT-158987 */
+    margin: 0 auto;
+    overflow: hidden;
+}
+/*slider arrows*/
+.ins-mini-view-arrow {
+    font-size: 40px;
+    cursor: pointer;
+    z-index: 999999999;
+    display: flex !important;
+    align-items: center;
+    justify-content: center;
+    font-weight: bold; /* OPT-158987 */
+}
+
+.ins-mini-view-arrow::before {
+    content: "\203A";
+    display: inline-block;
+}
+
+.ins-mini-view-arrow.ins-mini-view-top-arrow {
+    text-align: center;
+    width: 100%;
+    height: 36px;
+    color: #{{Fill}};
+}
+
+.ins-mini-view-arrow.ins-mini-view-top-arrow::before {
+    margin-left: -8px;
+    transform: rotate(270deg);
+    -webkit-transform: rotate(270deg);
+    -moz-transform: rotate(270deg);
+    -ms-transform: rotate(270deg);
+    -o-transform: rotate(270deg);
+    padding: 8px 0;
+}
+
+.ins-mini-view-arrow.ins-mini-view-bottom-arrow {
+    height: 36px;
+    text-align: center;
+    color: #{{Fill}};
+}
+
+.ins-mini-view-arrow.ins-mini-view-bottom-arrow::before {
+    margin-right: -8px;
+    transform: rotate(90deg);
+    -webkit-transform: rotate(90deg);
+    -moz-transform: rotate(90deg);
+    -ms-transform: rotate(90deg);
+    -o-transform: rotate(90deg);
+    padding: 8px 0;
+}
+
+.ins-versus-passive-arrow {
+    opacity: 0.2 !important;
+    color: #000 !important;
+}
+
+/*slider arrows*/
+.ins-mini-view-products-inner ul {
+    width: 100%;
+    display: block;
+    transform: translateY(0px);
+    -webkit-transform: translateY(0px);
+    -moz-transform: translateY(0px);
+    -ms-transform: translateY(0px);
+    -o-transform: translateY(0px);
+}
+
+.ins-mini-view-products-inner ul li {
+    /* OPT-158987 START */
+    width: 35px;
+    height: 51px;
+    /* OPT-158987 END */
+    list-style-type: none;
+    padding: 5px 3px;
+    box-sizing: border-box;
+}
+
+.ins-mini-view-products-inner ul li .product-container {
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 2px;
+    background-color: #{{Product Background Color}};
+    box-shadow: 0 2px 5px 0 rgba(0, 0, 0, 0.56);
+    box-sizing: border-box;
+}
+
+.ins-mini-view-products-inner ul li .product-container img {
+    /* OPT-158987 START */
+    width: 29px;
+    height: 29px;
+    /* OPT-158987 END */
+}
+
+.ins-preview-wrapper .ins-versus-extend-button {
+    position: absolute;
+    width: 25px;
+    height: 47px;
+    top: 42px;
+    background: #{{Fill}};
+    z-index: 9999999;
+    color: #fff;
+    cursor: pointer;
+}
+
+.ins-preview-wrapper .ins-versus-mini-view-close-button {
+    display: #{{Mini View Close Button}} !important;
+    position: fixed;
+    width: 25px;
+    height: 47px;
+    top: 0px;
+    background: #{{Fill}};
+    z-index: 9999999;
+    color: #fff;
+    cursor: pointer;
+    overflow: hidden;
+}
+
+.ins-versus-main-wrapper.ins-versus-right .ins-versus-extend-button, .ins-versus-main-wrapper.ins-versus-right .ins-versus-mini-view-close-button {
+    left: 0;
+    margin-left: -25px;
+    border-top-left-radius: 25px !important;
+    border-bottom-left-radius: 25px !important;
+}
+
+.ins-versus-main-wrapper.ins-versus-left .ins-versus-extend-button, .ins-versus-main-wrapper.ins-versus-left .ins-versus-mini-view-close-button {
+    right: 0;
+    margin-right: -25px;
+    border-top-right-radius: 25px !important;
+    border-bottom-right-radius: 25px !important;
+}
+
+.ins-preview-wrapper .ins-versus-main-wrapper.ins-versus-right .ins-versus-extend-button::after {
+    content: "\2039";
+    position: absolute;
+    top: 10px;
+    font-size: 33px;
+    line-height: 22px;
+    margin-top: -14px;
+    left: 8px;
+    padding: 12px 0;
+    -webkit-animation-name: bounceAlphaOnRight;
+    -webkit-animation-duration: 8s;
+    -webkit-animation-iteration-count: infinite;
+    -webkit-animation-timing-function: linear;
+    -moz-animation-name: bounceAlphaOnRight;
+    -moz-animation-duration: 8s;
+    -moz-animation-iteration-count: infinite;
+    -moz-animation-timing-function: linear;
+    -ms-animation-name: bounceAlphaOnRight;
+    -ms-animation-duration: 8s;
+    -ms-animation-iteration-count: infinite;
+    -ms-animation-timing-function: linear;
+    -o-animation-name: bounceAlphaOnRight;
+    -o-animation-duration: 8s;
+    -o-animation-iteration-count: infinite;
+    -o-animation-timing-function: linear;
+    animation-name: bounceAlphaOnRight;
+    animation-duration: 8s;
+    animation-iteration-count: infinite;
+    animation-timing-function: linear;
+}
+
+.ins-preview-wrapper .ins-versus-main-wrapper.ins-versus-right .ins-versus-extend-button::before {
+    content: "\2039";
+    position: absolute;
+    top: 10px;
+    font-size: 33px;
+    line-height: 22px;
+    margin-top: -14px;
+    left: 14px;
+    cursor: pointer;
+    color: #ffffffa6;
+    padding: 12px 0;
+    -webkit-animation-name: bounceAlphaOnRight;
+    -webkit-animation-duration: 8s;
+    -webkit-animation-delay: 0.2s;
+    -webkit-animation-iteration-count: infinite;
+    -webkit-animation-timing-function: linear;
+    -moz-animation-name: bounceAlphaOnRight;
+    -moz-animation-duration: 8s;
+    -moz-animation-delay: 0.2s;
+    -moz-animation-iteration-count: infinite;
+    -moz-animation-timing-function: linear;
+    -ms-animation-name: bounceAlphaOnRight;
+    -ms-animation-duration: 8s;
+    -ms-animation-delay: 0.2s;
+    -ms-animation-iteration-count: infinite;
+    -ms-animation-timing-function: linear;
+    -o-animation-name: bounceAlphaOnRight;
+    -o-animation-duration: 8s;
+    -o-animation-delay: 0.2s;
+    -o-animation-iteration-count: infinite;
+    -o-animation-timing-function: linear;
+    animation-name: bounceAlphaOnRight;
+    animation-duration: 8s;
+    animation-delay: 0.2s;
+    animation-iteration-count: infinite;
+    animation-timing-function: linear;
+}
+
+.ins-preview-wrapper .ins-versus-main-wrapper.ins-versus-left .ins-versus-extend-button::after {
+    content: "\203A";
+    position: absolute;
+    top: 10px;
+    font-size: 33px;
+    margin-top: -14px;
+    line-height: 22px;
+    left: 3px;
+    color: #ffffffa6;
+    padding: 12px 0;
+    -webkit-animation-name: bounceAlphaOnLeft;
+    -webkit-animation-duration: 8s;
+    -webkit-animation-delay: 0.2s;
+    -webkit-animation-iteration-count: infinite;
+    -webkit-animation-timing-function: linear;
+    -moz-animation-name: bounceAlphaOnLeft;
+    -moz-animation-duration: 8s;
+    -moz-animation-delay: 0.2s;
+    -moz-animation-iteration-count: infinite;
+    -moz-animation-timing-function: linear;
+    -ms-animation-name: bounceAlphaOnLeft;
+    -ms-animation-duration: 8s;
+    -ms-animation-delay: 0.2s;
+    -ms-animation-iteration-count: infinite;
+    -ms-animation-timing-function: linear;
+    -o-animation-name: bounceAlphaOnLeft;
+    -o-animation-duration: 8s;
+    -o-animation-delay: 0.2s;
+    -o-animation-iteration-count: infinite;
+    -o-animation-timing-function: linear;
+    animation-name: bounceAlphaOnLeft;
+    animation-duration: 8s;
+    animation-delay: 0.2s;
+    animation-iteration-count: infinite;
+    animation-timing-function: linear;
+}
+
+.ins-preview-wrapper .ins-versus-main-wrapper.ins-versus-left .ins-versus-extend-button::before {
+    content: "\203A";
+    position: absolute;
+    top: 10px;
+    font-size: 33px;
+    line-height: 22px;
+    margin-top: -14px;
+    left: 9px;
+    cursor: pointer;
+    padding: 12px 0;
+    -webkit-animation-name: bounceAlphaOnLeft;
+    -webkit-animation-duration: 8s;
+    -webkit-animation-iteration-count: infinite;
+    -webkit-animation-timing-function: linear;
+    -moz-animation-name: bounceAlphaOnLeft;
+    -moz-animation-duration: 8s;
+    -moz-animation-iteration-count: infinite;
+    -moz-animation-timing-function: linear;
+    -ms-animation-name: bounceAlphaOnLeft;
+    -ms-animation-duration: 8s;
+    -ms-animation-iteration-count: infinite;
+    -ms-animation-timing-function: linear;
+    -o-animation-name: bounceAlphaOnLeft;
+    -o-animation-duration: 8s;
+    -o-animation-iteration-count: infinite;
+    -o-animation-timing-function: linear;
+    animation-name: bounceAlphaOnLeft;
+    animation-duration: 8s;
+    animation-iteration-count: infinite;
+    animation-timing-function:linear;
+}
+
+.ins-versus-main-wrapper .ins-versus-mini-view-close-button .ins-element-content {
+    color: #ffffff;
+    font-size: 33px;
+    display: flex !important;
+    align-items: center;
+    justify-content: center;
+    height: 100%;
+}
+
+.ins-versus-main-wrapper.ins-versus-right .ins-versus-mini-view-close-button .ins-element-content {
+    padding-left: 4px;
+    text-align: right;
+}
+
+.ins-versus-main-wrapper.ins-versus-left .ins-versus-mini-view-close-button .ins-element-content {
+    padding-right: 4px;
+    text-align: left;
+}
+
+/*detailed view start*/
+.ins-detailed-view-container {
+    width: 413px;
+    background-color: #ffffff;
+    box-shadow: 0 2px 15px 0 rgba(0, 0, 0, 0.5);
+    border: 0 solid !important;
+}
+
+.ins-detailed-view-container.detailed-view-animation {
+    -webkit-transition: all .5s ease;
+    -moz-transition: all .5s ease;
+    -ms-transition: all .5s ease;
+    -o-transition: all .5s ease;
+    transition: all .5s ease;
+}
+
+.ins-versus-main-wrapper.ins-versus-right .ins-detailed-view-container {
+    float: left;
+    margin-right: -518px;
+}
+
+.ins-versus-main-wrapper.ins-versus-left .ins-detailed-view-container {
+    float: right;
+    margin-left: -518px;
+}
+
+.ins-versus-main-wrapper.ins-versus-right .ins-detailed-view-container.active {
+    margin-right: 0 !important;
+}
+
+.ins-versus-main-wrapper.ins-versus-left .ins-detailed-view-container.active {
+    margin-left: 0 !important;
+}
+
+
+.ins-detailed-view-header {
+    display: flex !important;
+    justify-content: space-between;
+    align-items: center;
+    height: 50px !important;
+    padding: 0 18px;
+    background: linear-gradient(90deg, #005AA2 35.96%, #65BCFF 100%);
+
+}
+
+.ins-detailed-view-header .ins-element-editable {
+    line-height: initial;
+}
+
+.ins-versus-detailed-view-slider-container {
+    width: 450px;
+    overflow: hidden;
+    margin-left: 30px;
+}
+
+.ins-versus-detailed-view-slider-container ul {
+    width: 1500px;
+    display: flex;
+}
+
+.ins-versus-detailed-view-slider-container .detailed-product {
+    width: 160px;  /* OPT-158987 */
+    float: left;
+    list-style-type: none;
+    display: table-cell;
+    text-align: justify;
+    margin: 16px 0 13px;
+    direction: ltr !important;
+}
+
+.ins-versus-main-wrapper .ins-detailed-view-container:not(.active) {
+    visibility: hidden;
+    transition: all 500ms ease !important;
+}
+
+.detailed-view-arrows {
+    cursor: pointer;
+    font-size: 65px;
+    line-height: 31px;
+    display: flex !important;
+    align-items: center;
+    flex: 1;
+    justify-content: center;
+    color: #{{Fill}};
+}
+
+.detailed-view-arrows  span {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.detailed-view-arrows span::after {
+    content: "\203A";
+    display: inline-block;
+    line-height: 1 !important;
+    height: auto !important;
+    margin-top: -14px;
+}
+
+.detailed-view-slider-left-arrow.detailed-view-arrows span::after {
+    content: "\2039";
+}
+
+/*detailed view start*/
+.ins-detailed-view-content {
+    display: flex !important;
+    background: #{{Background Color}};
+}
+
+.ins-versus-hide {
+    display: none !important;
+}
+
+.ins-versus-minimize-button-wrapper , .ins-versus-close-button {
+    height: 100%;
+    float: left;
+    width: 40px;
+    text-align: center !important;
+    line-height: 45px;
+    overflow: hidden;
+    cursor: pointer;
+}
+
+.ins-detailed-view-action-buttons {
+    display: flex !important;
+    align-items: center;
+}
+
+.ins-detailed-view-action-buttons > .ins-element-custom-minimize-button {
+    margin-right: 10px;
+}
+
+.ins-detailed-view-action-buttons .ins-element-close-button .ins-element-content {
+    font-size: 28px;
+}
+
+.ins-detailed-view-action-buttons .ins-element-wrap {
+    width: 24px;
+    height: 24px;
+}
+
+.ins-detailed-view-action-buttons .ins-element-content {
+    background-color: #8c1419;
+    color: #ffffff;
+    height: 24px;
+    line-height: 24px;
+    font-size: 24px;
+}
+
+.ins-detailed-view-action-buttons .ins-element-content span {
+    display: block;
+    height: 24px;
+    line-height: 22px;
+}
+
+.ins-versus-product-image {
+    background-repeat: no-repeat;
+    background-size: contain;
+    background-position: center;
+    width: 103px; /* OPT-158987 */
+    height: 103px;
+}
+
+.ins-versus-product-name {
+    font-weight: 700;
+    color: #000;
+    text-align: left;
+    font-size: 14px;
+    overflow: hidden;
+    height: 50px;
+    line-height: 25px;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    text-overflow:ellipsis;
+}
+
+.ins-versus-product-price {
+    color: red;
+    font-weight: 700;
+    font-size: 16px;
+    margin-top: 2px;
+}
+
+.ins-versus-product-old-price {
+    text-decoration: line-through;
+    font-size: 14px;
+}
+
+.ins-product-discount-line-through {
+    display: inline-block;
+    position: relative;
+}
+
+.ins-product-discount-line-through::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    height: 1px;
+    left: 0;
+    border-top: 1px solid;
+    width: 100%;
+}
+
+.detailed-product-inner-wrapper {
+    height: 100%;
+    margin: 0 4px;
+    padding: 0 6px 15px;
+    position: relative;
+    transition: transform .1s;
+    -webkit-transition: transform .1s;
+    -moz-transition: transform .1s;
+    -ms-transition: transform .1s;
+    -o-transition: transform .1s;
+    background: #{{Product Background Color}};
+}
+
+.detailed-product-inner-wrapper:hover {
+    box-shadow: 0 0 5px 0 rgba(0, 0, 0, 0.24);
+    transform: scale(1.02);
+    -webkit-transform: scale(1.02);
+    -moz-transform: scale(1.02);
+    -ms-transform: scale(1.02);
+    -o-transform: scale(1.02);
+}
+
+.ins-versus-product-details {
+    padding: 0 10px;
+}
+
+.ins-preview-wrapper .ins-versus-add-to-cart {
+    display: #{{Add To Cart}} !important;
+    font-size: #{{Font Size}}px;
+    font-family: #{{Font}};
+    margin-top: auto;
+    color: #{{Color}};
+    border-radius: #{{Radius}}px !important;
+    /* OPT-158987 START*/
+    width: 103px;
+    height: 21px;
+    /* OPT-158987 END*/
+    background-color: #ffffff;
+    margin-top: 8px;
+}
+
+.ins-preview-wrapper .ins-versus-add-to-cart.ins-add-to-cart-button-with-image {
+    background-size: 100% 100% !important;
+    cursor: pointer;
+    background-position: center;
+    height: 30px;
+}
+
+.ins-preview-wrapper .ins-versus-add-to-cart.ins-add-to-cart-button-with-image .ins-product-add-to-cart {
+    display: none !important;
+}
+
+.ins-preview-wrapper .ins-versus-add-to-cart.ins-add-to-cart-button-with-image .ins-versus-add-to-cart-button {
+    background-image: url('#{{Add To Cart Button Image}}') !important;
+    border: none !important;
+}
+
+.ins-preview-wrapper .ins-versus-add-to-cart .ins-versus-add-to-cart-button {
+    border: 1px solid #{{Border}} !important;
+    height: 100%;
+    margin-top: auto;
+    padding: 3px 0;
+    font-weight: 700;
+    text-align: center;
+    border-radius: #{{Radius}}px !important;
+    background-size: cover !important;
+    background-position: center !important;
+    background-repeat: no-repeat !important;
+}
+
+.ins-preview-wrapper .ins-versus-add-to-cart .ins-element-link {
+    height: 100%;
+    display: block;
+}
+
+.ins-versus-product-close-button {
+    position: absolute;
+    top: 0;
+    right: 0;
+    font-size: 22px;
+    line-height: 30px;
+    width: 30px;
+    height: 30px;
+    text-align: center;
+    font-family: Arial,sans-serif;
+    cursor: pointer;
+}
+
+.ins-versus-product-close-button span {
+    display: none;
+}
+
+.detailed-product-inner-wrapper:hover .ins-versus-product-close-button span {
+    display: block !important;
+}
+
+.ins-preview-wrapper {
+    z-index: 999998;
+}
+
+.ins-versus-product-details {
+    display: flex !important;
+    flex-direction: column;
+}
+
+.ins-versus-product-details > .ins-element-link {
+    margin-bottom: 10px;
+}
+
+/* OPT-158987 START */
+.ins-custom-image {
+    width: 24.22px;
+    height: 24.22px;
+}
+
+#wrap-price-1508331698324 {
+    font-weight: 700 !important;
+    line-height: 21.58px !important;
+    text-align: center;
+}
+
+#discount-1508331698324 {
+    text-align: center;   
+}
+
+.detailed-product-inner-wrapper .ins-element-link {
+    align-items: center;
+    justify-content: center;
+    display: flex;
+}
+
+.ins-custom-button-area {
+    width: 100%;
+    align-items: center;
+    justify-content: center;
+    display: flex !important;
+}
+
+.ins-product-detail-link {
+    height: 50px !important;
+}
+/* OPT-158987 END */

@@ -1,0 +1,152 @@
+<html>
+
+<head>
+    <meta http-equiv="Content-Type" content="text/html; charset=euc-kr" />
+    <meta name="viewport"
+        content="user-scalable=no, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0, width=device-width, target-densityDpi=medium-dpi" />
+    <meta http-equiv="Cache-Control" content="no-cache">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <script src="/homepage/js/event/culture/jquery-1.9.1.min.js"></script>
+    <script async src="//samsungpop.api.useinsider.com/ins.js?id=10002184&cb=396"></script>
+    <script>
+        var ga_tid = "";
+        var ga_cid = "";
+        var ga_an = "";
+        var ga_av = "";
+        var ga_aid = "";
+        var ga_uid = "";
+
+        function httpPostSend(url, ga_data) {
+            var parameters = 'v=1';
+            for (var key in ga_data) {
+                parameters += '&';
+                parameters += key;
+                parameters += '=';
+                parameters += ga_data[key];
+            }
+
+            var http = new XMLHttpRequest();
+            var gaUrl = 'https://www.google-analytics.com/collect';
+            http.open('POST', gaUrl, true);
+            http.setRequestHeader('Content-type', 'application/x-www-form-urlencoded');
+            http.onreadystatechange = postSend();
+            http.send(parameters);
+
+            function postSend() {
+                if (http.readyState == 4 && http.status == 200) {
+                    alert(http.responseText);
+                }
+            }
+        }
+
+        function screenviewSetting() {
+            try {
+                var url = location.href;
+                var ga_data = new Object();
+                var loginYN = 'N';
+                if (ga_cid != "") {
+                    loginYN = 'Y';
+                }
+
+                ga_data.cid = ga_cid;
+                ga_data.uid = ga_uid;
+                ga_data.an = ga_an;
+                ga_data.av = ga_av;
+                ga_data.aip = '1';
+                ga_data.aid = ga_aid;
+                ga_data.ds = 'app';
+                ga_data.cd = '인사이더팝업'';
+                ga_data.cd1 = ga_cid;
+                ga_data.cd2 = ga_uid;
+                ga_data.cd3 = loginYN;
+                ga_data.cd4 = 'app';
+                ga_data.cd5 = undefined;
+                ga_data.cd6 = undefined;
+                ga_data.cd7 = '메뉴코드';
+                ga_data.cd8 = undefined;
+                ga_data.cd9 = undefined;
+                ga_data.cd10 = undefined
+                try {
+                    ga_data.cd11 = sQuery.cookie("spUID");
+                } catch (e) { ga_data.cd11 = undefined; }
+                ga_data.cd12 = undefined;
+                ga_data.cd13 = undefined;
+                ga_data.cd14 = undefined;
+                ga_data.cd15 = undefined;
+                ga_data.cd16 = undefined;
+                ga_data.cd17 = undefined;
+                ga_data.cd18 = undefined;
+                ga_data.cd20 = location.href;
+
+                ga_data.tid = 'UA-124182386-1';
+                ga_data.t = 'screenview';
+                httpPostSend(url, ga_data);
+            } catch (e) { }
+
+            try { // Clear
+                clearInterval(_gaMpopLogInterval);
+            } catch (e) { }
+        }
+
+        var _gaMpopLogInterval;
+
+        $(document).ready(function () {
+            var browserInfo = navigator.userAgent;
+
+            try {
+                var arrCookies = document.cookie.split(";");
+                var i = 0;
+                var key = "";
+                var values = "";
+
+                for (i = 0; i < arrCookies.length; i++) {
+                    key = arrCookies[i].substr(0, arrCookies[i].indexOf("="));
+                    values = arrCookies[i].substr(arrCookies[i].indexOf("=") + 1);
+
+                    key = $.trim(key);
+
+                    if (key == "ga_tid") {
+                        ga_tid = values;
+                    } else if (key == "ga_cid") {
+                        ga_cid = values;
+                    } else if (key == "ga_an") {
+                        ga_an = values;
+                    } else if (key == "ga_av") {
+                        ga_av = values;
+                    } else if (key == "ga_aid") {
+                        ga_aid = values;
+                    } else if (key == "ga_uid") {
+                        ga_uid = values;
+                    }
+                }
+            } catch (e) {
+                alert("error : " + e);
+            }
+
+            _gaMpopLogInterval = setInterval(function () {
+                screenviewSetting();
+            }, 500);
+        });
+    </script>
+    <style>
+        * {
+            padding: 0;
+            margin: 0;
+        }
+
+        img {
+            width: 100%;
+            max-width: 680px;
+        }
+    </style>
+</head>
+
+<body>
+    <div id="root" name="root" style="padding:0px;text-align:center;">
+
+        <img src="https://m.samsungpop.com/homepage/images/upload/notice/20220308/20220308141730.jpg" />
+
+    </div>
+</body>
+
+</html>

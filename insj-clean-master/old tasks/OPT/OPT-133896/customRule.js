@@ -1,0 +1,1 @@
+(Insider.systemRules.call('getCurrentProduct').cats || []).includes('MARHEN.J'); /* OPT-133896 */

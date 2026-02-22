@@ -1,0 +1,416 @@
+.ins-preview-wrapper {
+    z-index: 2147483647;
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    top: 0 !important;
+}
+
+.ins-preview-wrapper .ins-content-wrapper {
+    height: 100%;
+}
+
+.ins-preview-wrapper .ins-notification-content {
+    height: 100%;
+    overflow: hidden;
+    position: relative;
+}
+
+.ins-preview-wrapper .ins-eureka-hide {
+    display: none !important;
+}
+
+.ins-preview-wrapper .ins-element-link,
+.ins-preview-wrapper .ins-preview-wrapper a {
+    color: inherit !important;
+}
+
+.ins-preview-wrapper .ins-mobile-eureka-main-wrapper {
+    font-family: inherit !important;
+    display: contents;
+}
+
+.ins-preview-wrapper .ins-mobile-eureka-main-wrapper .ins-mobile-search-input-wrapper {
+    height: 12%;
+    width: 100%;
+    box-shadow: 0px 1px 4px rgba(44, 53, 70, 0.15);
+    position: relative;
+    display: flex !important;
+    justify-content: center;
+}
+
+.ins-preview-wrapper .ins-mobile-eureka-main-wrapper .ins-mobile-search-input-wrapper .ins-search-input-inner-box {
+    width: 90%;
+    margin: 0 auto;
+    text-align: center !important;
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+}
+
+.ins-preview-wrapper .ins-mobile-eureka-main-wrapper .ins-mobile-search-input-wrapper .ins-dynamic-input {
+    padding-left: 10px;
+    height: 40px;
+    border: #0A2ECC 1px solid;
+    border-radius: 4px;
+    float: left;
+    width: 80%;
+}
+
+.ins-preview-wrapper .ins-mobile-eureka-main-wrapper .ins-mobile-search-input-wrapper .ins-search-icon-wrapper {
+    width: 20%;
+    height: 40px;
+    background: #0A2ECC;
+    float: left;
+    margin-left: -2px;
+    position: relative;
+}
+
+.ins-preview-wrapper .ins-mobile-eureka-main-wrapper .ins-mobile-search-input-wrapper .ins-search-icon {
+    font-size: 26px;
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%) rotate(-45deg);
+    margin: 0 auto;
+    width: 100%;
+}
+
+.ins-preview-wrapper .ins-mobile-eureka-main-wrapper .ins-adjust-body-height {
+    height: 88% !important;
+}
+
+.ins-preview-wrapper .ins-mobile-eureka-main-wrapper .ins-adjust-product-height {
+    height: 18.5% !important;
+}
+
+.ins-preview-wrapper .ins-mobile-eureka-main-wrapper .ins-mobile-related-searches-wrapper {
+    height: 16%;
+}
+
+.ins-preview-wrapper .ins-mobile-eureka-main-wrapper .ins-mobile-related-searches-wrapper .ins-related-searches-title {
+    padding: 15px 0 0 15px;
+}
+
+.ins-preview-wrapper .ins-mobile-eureka-main-wrapper .ins-mobile-related-searches-wrapper .ins-mobile-related-searches-list {
+    list-style: none;
+    padding: 10px 0 3px 15px;
+    width: 100%;
+    overflow-x: scroll;
+    white-space: nowrap;
+    overflow-y: hidden;
+    display: flex;
+}
+
+.ins-preview-wrapper .ins-mobile-eureka-main-wrapper .ins-mobile-related-searches-wrapper .ins-mobile-related-searches-list .ins-related-search-item {
+    margin-right: 5px;
+    padding: 5px 10px;
+    font-size: 12px;
+    display: inline;
+    font-weight: 400;
+    height: auto;
+}
+
+.ins-preview-wrapper .ins-mobile-eureka-main-wrapper .ins-mobile-search-result-wrapper[column-count="2"] .ins-mobile-eureka-body {
+    display: flex !important;
+    flex-wrap: wrap !important;
+}
+
+.ins-preview-wrapper .ins-mobile-eureka-main-wrapper .ins-mobile-search-result-wrapper[column-count="2"] .ins-mobile-eureka-body .ins-mobile-eureka-box-item {
+    width: 50% !important;
+    height: 47% !important;
+    display: flex !important;
+    flex-flow: column !important;
+}
+
+.ins-preview-wrapper .ins-mobile-eureka-main-wrapper .ins-mobile-search-result-wrapper[column-count="2"] .ins-mobile-eureka-body .ins-eureka-inner-box {
+    display: flex !important;
+    flex-flow: column !important;
+}
+
+.ins-preview-wrapper .ins-mobile-eureka-main-wrapper .ins-mobile-search-result-wrapper[column-count="2"] .ins-mobile-eureka-body .ins-product-category-container {
+    margin-top: 10px;
+    font-size: 9px !important;
+}
+
+.ins-preview-wrapper .ins-mobile-eureka-main-wrapper .ins-mobile-search-result-wrapper[column-count="2"] .ins-mobile-eureka-body .ins-product-name-container {
+    font-size: 10px !important;
+}
+
+.ins-preview-wrapper .ins-mobile-eureka-main-wrapper .ins-mobile-search-result-wrapper[column-count="2"] .ins-mobile-eureka-body .ins-image-box {
+    width: 100% !important;
+}
+
+.ins-preview-wrapper .ins-mobile-eureka-main-wrapper .ins-mobile-search-result-wrapper[column-count="2"] .ins-mobile-eureka-body .ins-description-box {
+    width: 100% !important;
+    height: 50% !important;
+    display: block !important;
+    padding: 5px;
+}
+
+.ins-preview-wrapper .ins-mobile-eureka-main-wrapper .ins-mobile-search-result-wrapper[column-count="2"] .ins-mobile-eureka-body .ins-image-box-wrapper {
+    width: 85% !important;
+    height: 50% !important;
+    margin: 0 auto;
+}
+
+.ins-preview-wrapper .ins-mobile-eureka-main-wrapper .ins-mobile-search-result-wrapper[column-count="2"] .ins-mobile-eureka-body .ins-product-separator {
+    display: none !important;
+}
+
+.ins-preview-wrapper .ins-mobile-eureka-main-wrapper .ins-mobile-search-result-wrapper {
+    height: 72%;
+    position: relative;
+    padding: 1px;
+}
+
+.ins-preview-wrapper .ins-mobile-eureka-main-wrapper .ins-mobile-search-result-wrapper [data-element-name="Results"] {
+    height: 100%;
+}
+
+.ins-preview-wrapper .ins-mobile-eureka-main-wrapper .ins-mobile-search-result-wrapper .ins-mobile-title-container {
+    margin: 10px 0 0 15px;
+    height: 5%;
+    font-style: normal;
+    font-weight: 700;
+    font-size: 10px;
+    text-align: left;
+    text-transform: uppercase;
+}
+
+.ins-preview-wrapper .ins-mobile-eureka-main-wrapper .ins-mobile-search-result-wrapper .ins-mobile-title-container .ins-element-link {
+    font-size: inherit;
+}
+
+.ins-preview-wrapper .ins-mobile-eureka-main-wrapper .ins-mobile-search-result-wrapper .ins-mobile-search-results {
+    height: 93%;
+}
+
+.ins-preview-wrapper .ins-mobile-eureka-main-wrapper .ins-mobile-search-result-wrapper .ins-mobile-search-results .ins-mobile-eureka-body {
+    padding: 0 !important;
+    margin: 0 !important;
+    height: 100%;
+    transition: 100ms transform;
+    scroll-behavior: smooth;
+    overflow-x: hidden;
+    overflow-y: scroll;
+}
+
+.ins-preview-wrapper .ins-mobile-eureka-main-wrapper .ins-mobile-search-result-wrapper .ins-mobile-search-results .ins-mobile-eureka-body li.ins-mobile-eureka-box-item {
+    text-decoration: none;
+    color: #000000;
+    list-style: none;
+    box-sizing: border-box;
+    margin: 0 auto;
+    margin-bottom: 7px;
+    width: 94%;
+    height: 23.5%;
+}
+
+.ins-preview-wrapper .ins-mobile-eureka-main-wrapper .ins-mobile-search-result-wrapper .ins-mobile-search-results .ins-mobile-eureka-body li.ins-mobile-eureka-box-item .ins-product-wrapper {
+    height: 100%;
+    width: 100%;
+}
+
+.ins-preview-wrapper .ins-mobile-eureka-main-wrapper .ins-mobile-search-result-wrapper .ins-mobile-search-results .ins-mobile-eureka-body li.ins-mobile-eureka-box-item .ins-product-wrapper .ins-element-content {
+    height: 100%;
+}
+
+.ins-preview-wrapper .ins-mobile-eureka-main-wrapper .ins-mobile-search-result-wrapper .ins-mobile-search-results .ins-mobile-eureka-body li.ins-mobile-eureka-box-item .ins-product-wrapper .ins-element-content .ins-product-box {
+    float: left;
+    width: 100%;
+    height: 100%;
+}
+
+.ins-preview-wrapper .ins-mobile-eureka-main-wrapper .ins-mobile-search-result-wrapper .ins-mobile-search-results .ins-mobile-eureka-body li.ins-mobile-eureka-box-item .ins-product-wrapper .ins-element-content .ins-product-box .ins-editable-product {
+    height: 100%;
+    width: 100%;
+}
+
+.ins-preview-wrapper .ins-mobile-eureka-main-wrapper .ins-mobile-search-result-wrapper .ins-mobile-search-results .ins-mobile-eureka-body li.ins-mobile-eureka-box-item .ins-product-wrapper .ins-element-content .ins-product-box .ins-editable-product .ins-eureka-inner-box {
+    position: relative;
+    width: 100%;
+    height: 100%;
+}
+
+.ins-preview-wrapper .ins-mobile-eureka-main-wrapper .ins-mobile-search-result-wrapper .ins-mobile-search-results .ins-mobile-eureka-body li.ins-mobile-eureka-box-item .ins-product-wrapper .ins-element-content .ins-product-box .ins-editable-product .ins-eureka-inner-box .ins-image-box-wrapper {
+    float: left;
+    width: 25%;
+    height: 100%;
+}
+
+.ins-preview-wrapper .ins-mobile-eureka-main-wrapper .ins-mobile-search-result-wrapper .ins-mobile-search-results .ins-mobile-eureka-body li.ins-mobile-eureka-box-item .ins-product-wrapper .ins-element-content .ins-product-box .ins-editable-product .ins-eureka-inner-box .ins-image-box-wrapper .ins-image-box {
+    min-height: 100%;
+    background-size: 100% 100%;
+    background-repeat: no-repeat;
+}
+
+.ins-preview-wrapper .ins-mobile-eureka-main-wrapper .ins-mobile-search-result-wrapper .ins-mobile-search-results .ins-mobile-eureka-body li.ins-mobile-eureka-box-item .ins-product-wrapper .ins-element-content .ins-product-box .ins-editable-product .ins-eureka-inner-box .ins-description-box {
+    height: 100%;
+    display: inline-grid;
+    width: auto;
+    float: left;
+    padding-left: 10px;
+}
+
+.ins-preview-wrapper .ins-mobile-eureka-main-wrapper .ins-mobile-search-result-wrapper .ins-mobile-search-results .ins-mobile-eureka-body li.ins-mobile-eureka-box-item .ins-product-wrapper .ins-element-content .ins-product-box .ins-editable-product .ins-eureka-inner-box .ins-description-box .ins-product-category-container {
+    font-size: 10px;
+    margin: 6px 0 0 0;
+}
+
+.ins-preview-wrapper .ins-mobile-eureka-main-wrapper .ins-mobile-search-result-wrapper .ins-mobile-search-results .ins-mobile-eureka-body li.ins-mobile-eureka-box-item .ins-product-wrapper .ins-element-content .ins-product-box .ins-editable-product .ins-eureka-inner-box .ins-description-box .ins-product-name-container {
+    font-size: 12px;
+    line-height: 16px;
+    margin: 1px 1px 4px 1px;
+}
+
+.ins-preview-wrapper .ins-mobile-eureka-main-wrapper .ins-mobile-search-result-wrapper .ins-mobile-search-results .ins-mobile-eureka-body li.ins-mobile-eureka-box-item .ins-product-wrapper .ins-element-content .ins-product-box .ins-editable-product .ins-eureka-inner-box .ins-description-box .ins-split-row {
+    display: inline-block;
+    width: inherit;
+    line-height: 20px;
+}
+
+.ins-preview-wrapper .ins-mobile-eureka-main-wrapper .ins-mobile-search-result-wrapper .ins-mobile-search-results .ins-mobile-eureka-body li.ins-mobile-eureka-box-item .ins-product-wrapper .ins-element-content .ins-product-box .ins-editable-product .ins-eureka-inner-box .ins-description-box .ins-split-row .ins-price-container {
+    float: left;
+    width: auto;
+}
+
+.ins-preview-wrapper .ins-mobile-eureka-main-wrapper .ins-mobile-search-result-wrapper .ins-mobile-search-results .ins-mobile-eureka-body li.ins-mobile-eureka-box-item .ins-product-wrapper .ins-element-content .ins-product-box .ins-editable-product .ins-eureka-inner-box .ins-description-box .ins-split-row .ins-price-container .ins-product-price-container {
+    font-weight: bold;
+    font-size: 12px;
+    width: auto;
+    overflow: hidden;
+}
+
+.ins-preview-wrapper .ins-mobile-eureka-main-wrapper .ins-mobile-search-result-wrapper .ins-mobile-search-results .ins-mobile-eureka-body li.ins-mobile-eureka-box-item .ins-product-wrapper .ins-element-content .ins-product-box .ins-editable-product .ins-eureka-inner-box .ins-description-box .ins-split-row .ins-price-container .ins-product-original-price-container {
+    font-size: 10px;
+    float: left;
+    color: #BDBDBD;
+    width: auto;
+}
+
+.ins-preview-wrapper .ins-mobile-eureka-main-wrapper .ins-mobile-search-result-wrapper .ins-mobile-search-results .ins-mobile-eureka-body li.ins-mobile-eureka-box-item .ins-product-wrapper .ins-element-content .ins-product-box .ins-editable-product .ins-eureka-inner-box .ins-description-box .ins-split-row .ins-discount-badge-container {
+    float: right;
+    margin: -2px 0 0 19px;
+}
+
+.ins-preview-wrapper .ins-mobile-eureka-main-wrapper .ins-mobile-search-result-wrapper .ins-mobile-search-results .ins-mobile-eureka-body li.ins-mobile-eureka-box-item .ins-product-wrapper .ins-element-content .ins-product-box .ins-editable-product .ins-eureka-inner-box .ins-description-box .ins-split-row .ins-discount-badge-container .ins-discount-badge[data-percentage-icon-position="beforetheamount"] {
+    flex-direction: row-reverse !important;
+}
+
+.ins-preview-wrapper .ins-mobile-eureka-main-wrapper .ins-mobile-search-result-wrapper .ins-mobile-search-results .ins-mobile-eureka-body li.ins-mobile-eureka-box-item .ins-product-wrapper .ins-element-content .ins-product-box .ins-editable-product .ins-eureka-inner-box .ins-description-box .ins-split-row .ins-discount-badge-container .ins-discount-badge {
+    background-color: #ea001f;
+    flex-direction: row;
+    justify-content: center;
+    align-items: center;
+    float: left;
+    height: 17px;
+    display: flex;
+    font-size: 10px;
+    color: white;
+    padding: 4px;
+}
+
+.ins-preview-wrapper .ins-mobile-eureka-main-wrapper .ins-mobile-search-result-wrapper .ins-mobile-search-results .ins-mobile-eureka-body li.ins-mobile-eureka-box-item .ins-product-wrapper .ins-element-content .ins-product-box .ins-editable-product .ins-eureka-inner-box .ins-description-box .ins-split-row .ins-discount-badge-container .ins-discount-icon {
+    margin: 0 5px 0 5px;
+}
+
+.ins-preview-wrapper .ins-mobile-eureka-main-wrapper .ins-mobile-search-result-wrapper .ins-mobile-search-results .ins-mobile-eureka-body li.ins-mobile-eureka-box-item .ins-product-wrapper .ins-element-content .ins-product-box .ins-editable-product .ins-eureka-inner-box .ins-description-box .ins-split-row .ins-discount-badge-container .ins-discount-text {
+    padding: 0 2px;
+}
+
+.ins-preview-wrapper .ins-mobile-eureka-main-wrapper .ins-mobile-search-result-wrapper .ins-mobile-search-results .ins-mobile-eureka-body li.ins-mobile-eureka-box-item .ins-product-separator {
+    width: 100%;
+    height: 1px;
+    background: #DCDEE6;
+    float: left;
+    position: relative;
+    left: 15px;
+}
+
+.ins-preview-wrapper .ins-mobile-eureka-main-wrapper .ins-eureka-close-button-wrapper {
+    position: absolute;
+    top: 12%;
+    right: 5%;
+}
+
+.ins-preview-wrapper .ins-mobile-eureka-main-wrapper .ins-eureka-close-button-wrapper .ins-close-button-icon:before {
+    content: "\00d7";
+    color: inherit;
+    cursor: pointer;
+    font-family: Arial,sans-serif;
+    line-height: 1;
+}
+
+.ins-preview-wrapper .ins-mobile-eureka-main-wrapper .ins-mobile-search-result-wrapper .ins-mobile-search-results li.ins-mobile-eureka-box-item {
+    padding: #{{Product Padding}}px;
+    width: #{{Product Area.Width}}px !important;
+    height: #{{Product Area.Height}}px !important;
+    border: #{{Product Border.Width}}px solid #{{Product Border.Color}} !important;
+    border-radius: #{{Product Border Radius}}px;
+    background: #{{Product Fill}};
+}
+
+.ins-preview-wrapper .ins-mobile-eureka-main-wrapper .ins-mobile-search-result-wrapper .ins-mobile-search-results li.ins-mobile-eureka-box-item .ins-product-wrapper .ins-element-content .ins-product-box .ins-editable-product .ins-eureka-inner-box .ins-image-box-wrapper {
+    height: #{{Image Area.Height}}px !important;
+    width: #{{Image Area.Width}}px !important;
+    display: #{{Image}} !important;
+}
+
+.ins-preview-wrapper .ins-mobile-eureka-main-wrapper .ins-mobile-search-result-wrapper .ins-mobile-search-results li.ins-mobile-eureka-box-item .ins-product-wrapper .ins-element-content .ins-product-box .ins-editable-product .ins-eureka-inner-box .ins-description-box .ins-product-category-container {
+    width: #{{Product Title Area.Width}}px;
+    height: #{{Product Title Area.Height}}px;
+    display: #{{Category}} !important;
+}
+
+.ins-preview-wrapper .ins-mobile-eureka-main-wrapper .ins-mobile-search-result-wrapper .ins-mobile-search-results li.ins-mobile-eureka-box-item .ins-product-wrapper .ins-element-content .ins-product-box .ins-editable-product .ins-eureka-inner-box .ins-description-box .ins-product-name-container {
+    width: #{{Product Name Area.Width}}px;
+    height: #{{Product Name Area.Height}}px;
+}
+
+.ins-preview-wrapper .ins-mobile-eureka-main-wrapper .ins-mobile-search-result-wrapper .ins-mobile-search-results li.ins-mobile-eureka-box-item .ins-product-wrapper .ins-element-content .ins-product-box .ins-editable-product .ins-eureka-inner-box .ins-description-box .ins-split-row .ins-price-container .ins-product-price-container {
+    width: #{{Price Area.Width}}px !important;
+    height: #{{Price Area.Height}}px !important;
+    display: #{{Original Price}} !important;
+}
+
+.ins-preview-wrapper .ins-mobile-eureka-main-wrapper .ins-mobile-search-result-wrapper .ins-mobile-search-results li.ins-mobile-eureka-box-item .ins-product-wrapper .ins-element-content .ins-product-box .ins-editable-product .ins-eureka-inner-box .ins-description-box .ins-split-row .ins-price-container .ins-product-original-price-container {
+    width: #{{Price Area.Width}}px !important;
+    height: #{{Price Area.Height}}px !important;
+    display: #{{Discount Price}} !important;
+}
+
+.ins-preview-wrapper .ins-mobile-eureka-main-wrapper .ins-mobile-related-searches-wrapper {
+    background-color: #{{Popular Searches Fill}};
+    display: #{{Related Searches}};
+}
+
+.ins-preview-wrapper .ins-mobile-eureka-main-wrapper .ins-mobile-related-searches-wrapper .ins-mobile-related-searches-list .ins-related-search-item {
+    background: #{{Popular Searches Category Fill}};
+    border: #{{Popular Searches Category Border.Width}}px solid #{{Popular Searches Category Border.Color}};
+    border-radius: #{{Popular Searches Category Radius}}px !important;
+}
+
+.ins-preview-wrapper .ins-mobile-eureka-main-wrapper .ins-mobile-search-result-wrapper .ins-mobile-search-results li.ins-mobile-eureka-box-item .ins-product-separator {
+    display: #{{separator}};
+}
+
+.ins-preview-wrapper .ins-mobile-eureka-main-wrapper .ins-eureka-close-button-wrapper {
+    font-size: #{{Close Button Size}}px;
+    color: #{{Close Button Color}};
+}
+
+.ins-preview-wrapper .ins-mobile-eureka-main-wrapper .ins-mobile-search-result-wrapper .ins-mobile-search-results li.ins-mobile-eureka-box-item .ins-product-wrapper .ins-element-content .ins-product-box .ins-editable-product .ins-eureka-inner-box .ins-description-box .ins-split-row .ins-discount-badge-container {
+    display: #{{Discount Badge}};
+}
+
+.ins-preview-wrapper .ins-mobile-eureka-main-wrapper .ins-mobile-search-input-wrapper .ins-dynamic-input {
+    border: #{{Search Input Color}} 1px solid;
+}
+
+.ins-preview-wrapper .ins-mobile-eureka-main-wrapper .ins-mobile-search-input-wrapper .ins-search-icon-wrapper {
+    background: #{{Search Input Color}};
+}
+
+.ins-preview-wrapper .ins-mobile-eureka-main-wrapper .ins-mobile-search-input-wrapper .ins-search-icon {
+    color: #{{Search Input Icon Color}};
+}

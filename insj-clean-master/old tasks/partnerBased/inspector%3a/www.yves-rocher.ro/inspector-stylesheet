@@ -1,0 +1,25 @@
+.ins-badge-c1 {
+    position: absolute;
+    top: 50%;
+    right: 0;
+    z-index: 1;
+}.ins-cali {
+    height: 70px;
+}.ins-left-banner {
+    position: fixed;
+    top: 0;
+    left: 0;
+    /* width: 325px; */
+    /* background: url(https://image.useinsider.com/yvesrocherro/defaultImageLibrary/YR_325x850_BF_1-1636034961.jpeg); */
+    /* height: 850px; */
+    /* z-index: 999999; */
+}.ins-side-banner {
+}
+
+.ins-right-banner {
+    position: fixed;
+    top: 0;
+    right: 0;
+    /* width: 325px; */
+    /* height: 850px; */
+}

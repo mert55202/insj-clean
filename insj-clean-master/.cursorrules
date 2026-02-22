@@ -1,0 +1,73 @@
+# Insider Code Standards
+
+## Line Length
+- Maximum line length: 120 characters (excluding strings)
+- If a line contains a string definition, it can exceed 120 characters
+- Break long lines at logical points (after operators, commas, etc.)
+- If line exceeds 120 chars and fits in 2 lines, use 2 lines
+- If doesn't fit in 2 lines, break into multiple lines
+- When breaking lines, indent continuation by 4 spaces from the start of the statement
+- Closing parentheses align with the indentation level of the statement
+
+## Code Style
+- Use single quotes for strings unless template literals are needed
+- Use template literals for string interpolation
+- In template literals, always include a space after `${` and before `}` (e.g., `${ expression }` not `${expression}`)
+- Prefer const over let, avoid var
+- Use arrow functions (=>) unless you need 'this' context
+- Only use function keyword when 'this' binding is required
+- If an expression is used multiple times, assign it to a variable (DRY principle)
+
+## Naming Conventions
+- camelCase for variables and functions
+- PascalCase for classes
+- UPPER_CASE for constants
+- Prefix private methods with underscore (_methodName)
+- Prefix DOM element variables with dollar sign ($element, $button, $wrapper)
+- ALWAYS use meaningful, descriptive names
+- NEVER use single-letter variables (e, a, i, etc.) except in very short loops
+- Use descriptive names: event, element, index, item instead of e, a, i, x
+
+## Indentation
+- Use 4 spaces for indentation
+- No tabs allowed
+
+## Comments
+- Use JSDoc style comments for functions
+- Include variation/campaign IDs in comments (e.g., /* OPT-208427 */)
+- Do NOT use comments except for OPT codes (campaign IDs)
+- Code should be self-explanatory without comments
+
+## Insider Specific Rules
+- Always use Insider.dom() instead of direct DOM manipulation
+- Use Insider.fns for utility functions
+- Use Insider.eventManager.once() for event handling (NOT .on())
+- Include builderId and variationId in all campaigns
+- Use proper selectors structure with classes object
+- Use .accessNodes() when looping through DOM elements
+
+## Error Handling
+- Always include error callbacks in API calls
+- Log errors with Insider.logger.log()
+- Include variationId in error messages
+
+## Performance
+- Use Insider.fns.throttle() for frequent events
+- Clean up intervals and observers in reset() method
+- Remove event listeners properly
+
+## Code Structure
+- Use IIFE pattern: ((self) => { ... })({})
+- Include START and END comments with campaign ID
+- Separate concerns: init, reset, buildCSS, buildHTML, setEvents
+- Keep all CSS classes in a 'classes' object
+- Keep all selectors in a 'selectors' object
+- Use classes object for class names, selectors object for DOM queries
+- Functions in self structure must be defined in the order they are called
+- If you see self.getBuilderId() function, do NOT modify it
+- BuilderId usage in self structures: //const builderId = self.getBuilderId(); (keep this comment pattern)
+
+## CSS Style
+- When writing CSS in JavaScript (template strings): NO blank lines between CSS blocks
+- When writing CSS in .css files: ONE blank line between CSS blocks
+- Always use hex color codes (#ffffff) instead of rgba, rgb, or color names (black, white, etc.)

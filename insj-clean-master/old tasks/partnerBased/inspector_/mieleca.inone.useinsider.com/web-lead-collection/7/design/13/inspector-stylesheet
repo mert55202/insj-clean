@@ -1,0 +1,7 @@
+.ins-close-button-13 {
+    position: absolute;
+    right: 0;
+    top: 0;
+    font-size: 20px;
+    color: #000;
+}

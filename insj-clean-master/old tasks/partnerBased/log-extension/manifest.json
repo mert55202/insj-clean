@@ -1,0 +1,29 @@
+{
+    "name": "Logger",
+    "version": "1.4",
+    "description": "OPTIMUS",
+    "background": {
+        "scripts": ["background.js"],
+        "persistent": false
+    },
+    "manifest_version": 2,
+    "browser_action": {
+        "default_icon": {
+            "32": "icons/32.png",
+            "64": "icons/64.png"
+        }
+    },
+    "icons": {
+        "32": "icons/32.png",
+        "64": "icons/64.png"
+    },
+    "content_scripts": [{
+        "matches": ["*://*/*"],
+        "run_at": "document_start",
+        "js": ["content.js"]
+    }],
+    "permissions": [
+        "activeTab",
+        "<all_urls>"
+    ]
+}

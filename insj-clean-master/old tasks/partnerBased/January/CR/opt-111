@@ -1,0 +1,62 @@
+/* OPT-111722 START */
+(function (self) {
+    'use strict';
+
+    var builderId = 819;
+    var variationId = Insider.campaign.userSegment.getActiveVariationByBuilderId(builderId);
+    var partnerSelectors = {
+        button: '.f_category .dispSp.menuDropBtnFt',
+        menu: '.f_category .f_category_inner'
+    };
+    var classes = {
+        style: 'ins-custom-style-' + variationId,
+        showMenuElement: 'ins-show-menu-element-' + variationId,
+        join: 'sp-custom-' + variationId + '-1',
+    };
+
+    var selectors = Object.keys(classes).reduce(function (createdSelector, key) {
+        createdSelector[key] = '.' + classes[key];
+
+        return createdSelector;
+    }, {});
+
+    self.init = function () {
+        if (!Insider.campaign.isControlGroup(variationId) && variationId) {
+            self.reset();
+            self.triggerMenu();
+            self.setCSS();
+            self.setEventListeners();
+        }
+    };
+
+    self.reset = function () {
+        Insider.dom(selectors.style).remove();
+    };
+
+    self.triggerMenu = function () {
+        Insider.dom(partnerSelectors.button).click().addClass(classes.join);
+        Insider.dom(partnerSelectors.menu).addClass(classes.showMenuElement);
+    };
+
+    self.setCSS = function () {
+        var customStyle =
+        selectors.showMenuElement + ' {' +
+            'display: block !important;' +
+        '}';
+
+        Insider.dom('<style>').addClass(classes.style).html(customStyle).appendTo('head');
+    };
+
+    self.setEventListeners = function () {
+        Insider.eventManager.once('click.hide:submenu:' + variationId, partnerSelectors.button, function () {
+            Insider.dom(partnerSelectors.menu).removeClass(classes.showMenuElement);
+
+            Insider.eventManager.off('click.hide:submenu:' + variationId, partnerSelectors.button);
+        });
+    };
+
+    self.init();
+})({});
+
+true;
+/* OPT-111722 END */

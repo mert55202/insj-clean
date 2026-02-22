@@ -1,0 +1,3 @@
+.ins-ghost.textads.banner-ads.banner_ads.ad-unit.ad-zone.ad-space.adsbox {
+    display: block !important;
+}

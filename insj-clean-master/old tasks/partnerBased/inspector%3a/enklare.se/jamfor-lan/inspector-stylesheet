@@ -1,0 +1,8 @@
+.ins-content-wrapper.ins-content-wrapper-2228 {
+    /* border: 1px solid rgb(255,197,2); */
+    /* border-radius: 0.5rem !important; */
+}
+
+span.ins-dynamic-element-tag.ins-dynamic-attribute {
+    color: red !important;
+}

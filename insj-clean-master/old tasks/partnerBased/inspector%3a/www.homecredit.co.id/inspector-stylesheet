@@ -1,0 +1,61 @@
+.ins-show-button-1746 {
+    position: fixed;
+    bottom: 10px;
+    left: 45%;
+    -webkit-align-self: center;
+    -ms-flex-item-align: center;
+    align-self: center;
+    font-size: 15px;
+    font-weight: bold;
+    width: auto;
+    display: -webkit-box;
+    display: -webkit-flex;
+    display: -ms-flexbox;
+    display: flex;
+    -webkit-box-pack: center;
+    -webkit-justify-content: center;
+    -ms-flex-pack: center;
+    justify-content: center;
+    -webkit-align-items: center;
+    -webkit-box-align: center;
+    -ms-flex-align: center;
+    align-items: center;
+    background-color: #e11931;
+    color: #ffffff;
+    border-radius: 10px;
+    margin: 48px 0 64px 0;
+    padding: 8px 40px;
+    line-height: 1.7;
+    cursor: pointer;
+}.ins-display-button .active-page-apply-button {
+    position: absolute;
+    bottom: 0;
+    right: 0;
+    -webkit-align-self: center !important;
+    -ms-flex-item-align: center;
+    align-self: center !important;
+    font-size: 15px;
+    font-weight: bold;
+    width: auto;
+    display: -webkit-box;
+    display: -webkit-flex;
+    display: -ms-flexbox;
+    display: flex;
+    -webkit-box-pack: center;
+    -webkit-justify-content: center;
+    -ms-flex-pack: center;
+    justify-content: center;
+    -webkit-align-items: center;
+    -webkit-box-align: center;
+    -ms-flex-align: center;
+    align-items: center;
+    background-color: #e11931;
+    color: #ffffff !important;
+    border-radius: 10px !important;
+    margin: 48px 0 64px 0;
+    padding: 8px 40px;
+    line-height: 1.7;
+    cursor: pointer;
+}body {}
+
+.ins-display-button {}

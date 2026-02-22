@@ -1,0 +1,106 @@
+.ins-notification-content {
+    width: 100% !important;
+    margin-left: 0px !important;
+    margin-top: 0px !important
+}
+
+.ins-top-search-content-wrapper {
+    width: 100%;
+    height: auto;
+    direction: #{{Position}};
+    text-align: start !important;
+}
+
+.ins-top-search-content-wrapper * {
+    font-size: inherit;
+}
+
+.ins-top-search-content-wrapper .ins-top-search-inner-text {
+    font-size: 13px !important;
+}
+
+.ins-top-search-inner-text .ins-element-editable {
+    line-height: initial;
+}
+
+.ins-top-search-wrap-element {
+    line-height: normal !important;
+    width: auto;
+    display: inline-block !important;
+}
+
+.ins-adaptive-title {
+    margin: 0 10px 0 10px;
+}
+
+.ins-adaptive-title .ins-element-content {
+    font-size: 15px;
+}
+
+.ins-top-search-header {
+    font-weight: bold;
+    white-space: nowrap;
+}
+
+.ins-top-search-header a {
+    color: inherit !important;
+}
+
+.ins-top-search-header > a.ins-element-link > div {
+    color: inherit !important;
+    line-height: normal !important;
+}
+
+.ins-top-search-menu-list {
+    white-space: nowrap;
+    display: flex;
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    flex-flow: wrap;
+    /* ZEN- START*/
+    flex-direction: column;
+    align-items: flex-start;
+    /* ZEN- END*/
+}
+
+.ins-top-search-menu-list li.ins-top-search-text {
+    white-space: nowrap;
+    margin-bottom: 2px;
+}
+
+.ins-top-search-text .ins-element-content {
+    padding: 3px 18px 3px 18px;
+    background-color: #6A2768;
+    border-radius: 20px !important;
+    margin-right: 10px;
+    font-size: 15px;
+    color: #ffffff !important;
+}
+
+.ins-top-search-text .ins-element-content a {
+    color: inherit;
+    font-size: inherit;
+    position: relative !important;
+    background-color: transparent !important;
+    line-height: 15px !important;
+}
+
+.ins-adaptive-title .ins-element-editable, .ins-top-search-link, .ins-top-search-inner-text {
+    font-size: inherit !important;
+}
+
+.ins-preview-wrapper a,.ins-preview-wrapper a:active,.ins-preview-wrapper a:hover {
+    color: inherit;
+}
+
+/* OPT-140927 START */
+.ins-top-search-content-wrapper-inner{
+    background-color: white;
+    box-shadow: 2px 2px 5px rgba(0, 0, 0, 0.1);
+}
+
+.ins-top-search-inner-text{
+    border: none !important;
+}
+/* OPT-140927 END */

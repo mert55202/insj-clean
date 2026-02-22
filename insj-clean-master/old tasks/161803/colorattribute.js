@@ -1,0 +1,1 @@
+Insider.dom('h3.panel__line-title:contains("Couleur")').siblings('.panel__line-desc').text().trim() ?? '';

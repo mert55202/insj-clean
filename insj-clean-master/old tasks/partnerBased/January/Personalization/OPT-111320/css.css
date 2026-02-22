@@ -1,0 +1,322 @@
+.ins-instory[data-size=small] .ins-stories {
+    gap: 5px;
+}
+.ins-instory[data-size=small] .ins-wrap-story {
+    width: 75px;
+}
+.ins-instory[data-size=small] #ins-api-stories .ins-story,
+.ins-instory[data-size=small] #ins-api-stories .ins-story-circle,
+.ins-instory[data-size=small] .ins-story-indicator {
+    width: 62px;
+    height: 62px;
+}
+.ins-instory[data-size=small] .ins-wrap-image {
+    height: 56px;
+    width: 56px;
+}
+.ins-instory[data-size=small] .ins-story-text > div {
+    font-size: 12px;
+}
+.ins-instory[data-size=medium] .ins-stories {
+    gap: 6.25px;
+}
+.ins-instory[data-size=medium] .ins-wrap-story {
+    width: 320px !important; /* OPT-111320 */
+}
+.ins-instory[data-size=medium] #ins-api-stories .ins-story,
+.ins-instory[data-size=medium] #ins-api-stories .ins-story-circle,
+.ins-instory[data-size=medium] .ins-story-indicator {
+    width: 77px;
+    height: 77px;
+}
+.ins-instory[data-size=medium] .ins-wrap-image{
+    height: 71px;
+    width: 71px;
+}
+.ins-instory[data-size=medium] .ins-story-text > div {
+    font-size: 15px;
+}
+.ins-instory[data-size=large] .ins-stories {
+    gap: 7.5px;
+}
+.ins-instory[data-size=large] .ins-wrap-story {
+    width: 105px;
+}
+
+.ins-instory[data-size=large] #ins-api-stories .ins-story,
+.ins-instory[data-size=large] #ins-api-stories .ins-story-circle,
+.ins-instory[data-size=large] .ins-story-indicator {
+    width: 92px;
+    height: 92px;
+}
+.ins-instory[data-size=large] .ins-wrap-image {
+    height: 86px;
+    width: 86px;
+}
+
+.ins-instory[data-size=large] .ins-story-text > div {
+    font-size: 18px;
+}
+.ins-instory[data-size=xlarge] .ins-stories {
+    gap: 10px;
+}
+.ins-instory[data-size=xlarge] .ins-wrap-story {
+    width: 131px;
+}
+.ins-instory[data-size=xlarge] #ins-api-stories .ins-story,
+.ins-instory[data-size=xlarge] #ins-api-stories .ins-story-circle,
+.ins-instory[data-size=xlarge] .ins-story-indicator {
+    width: 122px;
+    height: 122px;
+}
+.ins-instory[data-size=xlarge] .ins-wrap-image {
+    height: 116px;
+    width: 116px;
+}
+.ins-instory[data-size=xlarge] .ins-story-text > div {
+    font-size: 24px;
+}
+.ins-instory[data-size=small] .ins-stories,
+.ins-instory[data-size=small] #ins-api-stories {
+    gap: 5px;
+}
+.ins-instory[data-size=small] .ins-wrap-story {
+    width: 75px;
+}
+.ins-instory[data-size=small] .ins-story-indicator {
+    width: 62px;
+    height: 62px;
+}
+.ins-instory[data-size=small] .ins-wrap-image {
+    height: 56px;
+    width: 56px;
+}
+.ins-instory[data-size=small] .ins-story-image {
+    height: 50px;
+    width: 50px;
+}
+.ins-instory[data-size=small] .ins-story-text {
+    font-size: 12px;
+}
+.ins-instory[data-size=medium] .ins-stories,
+.ins-instory[data-size=medium] #ins-api-stories {
+    gap: 6.25px;
+}
+.ins-instory[data-size=medium] .ins-wrap-story {
+    width: 90px;
+}
+.ins-instory[data-size=medium] .ins-story-indicator {
+    width: 77px;
+    height: 77px;
+}
+.ins-instory[data-size=medium] .ins-wrap-image {
+    height: 71px;
+    width: 71px;
+}
+.ins-instory[data-size=medium] .ins-story-image {
+    height: 65px;
+    width: 65px;
+}
+.ins-instory[data-size=medium] .ins-story-text {
+    font-size: 15px;
+}
+.ins-instory[data-size=large] .ins-stories,
+.ins-instory[data-size=large] #ins-api-stories {
+    gap: 7.5px;
+}
+.ins-instory[data-size=large] .ins-wrap-story {
+    width: 105px;
+}
+.ins-instory[data-size=large] .ins-story-indicator {
+    width: 92px;
+    height: 92px;
+}
+.ins-instory[data-size=large] .ins-wrap-image {
+    height: 86px;
+    width: 86px;
+}
+.ins-instory[data-size=large] .ins-story-image {
+    height: 80px;
+    width: 80px;
+}
+.ins-instory[data-size=large] .ins-story-text {
+    font-size: 18px;
+}
+.ins-instory[data-size=xlarge] .ins-stories,
+.ins-instory[data-size=xlarge] #ins-api-stories {
+    gap: 10px;
+}
+.ins-instory[data-size=xlarge] .ins-wrap-story {
+    width: 131px;
+}
+.ins-instory[data-size=xlarge] .ins-story-indicator {
+    width: 122px;
+    height: 122px;
+}
+.ins-instory[data-size=xlarge] .ins-wrap-image {
+    height: 116px;
+    width: 116px;
+}
+.ins-instory[data-size=xlarge] .ins-story-image {
+    height: 110px;
+    width: 110px;
+}
+.ins-instory[data-size=xlarge] .ins-story-text {
+    font-size: 24px;
+}
+
+.ins-notification-content {
+    background-color: #ffffff;
+    border: 1px solid #dddddd;
+    border-right: none !important;
+    border-left: none !important;
+    width: 100%;
+    margin: 0 !important;
+    overflow: auto;
+    user-select: none;
+}
+
+.ins-instory {
+    overflow: hidden;
+}
+
+.ins-instory div {
+    text-transform: initial;
+}
+
+.ins-preview-wrapper a,
+.ins-preview-wrapper div {
+    font-family: inherit;
+}
+
+.ins-instory .ins-stories {
+    /* OPT-111320 START */
+    /* display: flex; */
+    padding: 5px 0;
+    /* OPT-111320 END */
+    overflow: auto;
+}
+
+.ins-instory .ins-stories::-webkit-scrollbar {
+    display: none;
+}
+
+.ins-instory .ins-stories::-webkit-scrollbar {
+    display: none;
+    width: 0;
+    background: transparent;
+}
+
+.ins-instory .ins-stories.ins-on-scroll {
+    cursor: grabbing;
+}
+
+.ins-instory .ins-stories .ins-visible-element {
+    display: block !important;
+}
+
+.ins-instory .ins-stories .ins-transform-center {
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+}
+
+.ins-instory .ins-stories .ins-transform-x-center {
+    left: 50%;
+    transform: translateX(-50%);
+}
+
+.ins-instory .ins-stories a {
+    color: inherit !important;
+    border: initial;
+}
+
+.ins-instory .ins-stories .ins-wrap-story {
+    display: none;
+    padding: 2px 0px; /* OPT-111320 */
+}
+
+.ins-instory .ins-stories .ins-wrap-story .ins-story {
+    display: inline-block;
+    padding: 0px 6px;
+}
+
+.ins-instory .ins-stories .ins-wrap-story .ins-story .ins-story-indicator {
+    border-radius: 50% !important;
+    background-color: #fff;
+    /* OPT-111320 START */
+    /* border: 2px solid #{{Active Story}}; */
+    display: flex;
+    align-items: center;
+    /* OPT-111320 END */
+}
+}
+
+.ins-instory .ins-stories .ins-wrap-story .ins-story .ins-story-indicator .ins-wrap-image {
+    border-radius: 50% !important;
+    overflow: hidden;
+    /* width: 100%;
+    height: 100%; OPT-111320 */
+}
+
+.ins-instory .ins-stories .ins-wrap-story .ins-story .ins-story-indicator .ins-wrap-image .ins-story-image {
+    width: 100%;
+    height: 100%;
+    border: 3px solid #ffffff;
+    border-radius: 50% !important;
+    background-image: url("https://image.useinsider.com/default/action-builder/story-placeholder.png");
+    background-color: #ffffff;
+    background-size: cover;
+    background-position: center;
+}
+
+.ins-instory .ins-stories .ins-wrap-story .ins-story .ins-story-text {
+    color: #000000;
+    font-size: 12px;
+    font-weight: 400;
+    line-height: 1.25;
+    text-align: center;
+    width: 100%;
+    visibility: visible;
+    /* OPT-111320 START */
+    /* display: #{{Optional Title}} !important;
+    margin-top: 6px; */
+    padding: 0 8px;
+    display: flex !important;
+    align-items: center;
+    /* OPT-111320 END */
+}
+
+.ins-instory .ins-stories .ins-wrap-story .ins-story .ins-story-text a {
+    display: block;
+}
+
+.ins-instory #ins-api-stories.stories.carousel .story > a > .ins-story-img.ins-story-circle svg {
+    stroke: #{{Active Story}};
+}
+
+.ins-instory #ins-api-stories.stories.carousel .story > a > .ins-story-info {
+    display: #{{Optional Title}};
+}
+
+.ins-story > a.ins-element-link {
+    /* OPT-111320 START */
+    display: flex;
+    width: 88vw;
+    /* OPT-111320 END */
+}
+
+.ins-preview-wrapper.ins-remove-z-index {
+    z-index: unset !important;
+}
+
+/* OPT-111320 START */
+.ins-arrow-icon-container {
+    height: 77px;
+    width: 30px;
+    background-image: url("https://in.puma.com/_next/static/assets/icons/chevron-right.svg");
+    background-position: center;
+    background-repeat: no-repeat;
+    opacity: 0.6;
+}
+/* OPT-111320 END */

@@ -1,0 +1,9 @@
+.ins-cta-button {
+    display: flex;
+    justify-content: center;
+}
+
+.ins-cta-button {
+    display: flex !important;
+    justify-content: center;
+}

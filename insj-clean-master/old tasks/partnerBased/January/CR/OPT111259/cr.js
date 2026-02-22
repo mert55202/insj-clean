@@ -1,0 +1,1 @@
+Insider.systemRules.call('getCurrentProduct').quantity === 0; /* OPT-111259 */

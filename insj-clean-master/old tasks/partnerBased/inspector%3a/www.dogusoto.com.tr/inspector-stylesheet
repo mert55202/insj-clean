@@ -1,0 +1,54 @@
+.wrapper {
+    color: black;
+    z-index: 9999999;
+    background: white;
+    position: absolute;
+    opacity: 1;
+    left: 45%;
+    border-radius: 15px;
+    padding: 15px;
+    display: flex;
+    margin-top: 1%;
+    flex-wrap: nowrap;
+    margin-right: 70px;
+}.is-overlay-undefined {
+    position: fixed;
+    top: 0;
+    height: 100vh;
+    width: 100vw;
+    background: black;
+    opacity: .8;
+    z-index: 99999;
+}
+
+.ins-close-undefined {
+    position: absolute;
+    top: 5%;
+    left: 45%;
+    font-size: 2em;
+    color: white;
+    text-decoration: underline;
+}
+
+.ins-next-undefined {
+    position: absolute;
+    top: 5%;
+    left: 55%;
+    font-size: 2em;
+    color: white;
+    text-decoration: underline;
+}
+
+.ins-content-undefined {
+    position: fixed;
+    top: 150px;
+    left: 605px;
+    font-size: 2.5em;
+    color: white;
+    z-index: 999999;
+}
+
+.ins-highlights-undefined {
+    position: relative;
+    z-index: 999999;
+}

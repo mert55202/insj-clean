@@ -1,0 +1,1 @@
+((Insider.systemRules.call('getCurrentProduct') || {}).cats || [])[1] || ''; /* OPT-139815 */

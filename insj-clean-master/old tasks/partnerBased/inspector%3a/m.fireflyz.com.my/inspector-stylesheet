@@ -1,0 +1,8 @@
+span.ins-text {
+    color: white;
+    background: red;
+    font-size: 12px;
+    font-weight: 600;
+    border-radius: 5px;
+    padding: 5px;
+}

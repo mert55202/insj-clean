@@ -1,0 +1,249 @@
+/* OPT-172116 START */
+const salesLog = {
+  name: 'ins-sales-log-tracking',
+  expireTime: 3,
+  track(id, data) {
+      this.storageData = this.getLocalStorage();
+      this.lastLog = (this.storageData[this.storageData.length - 1] || {});
+      this.lastData = (this.lastLog.data || [])[0] || '{}';
+      this.log = {
+          id,
+          path: window.location.pathname,
+          cas: Insider.storageAccessor.totalCartAmount(),
+          pps: (Insider.storageAccessor.paidProducts() || []).length,
+          ca: Insider.systemRules.call('getTotalCartAmount'),
+          pp: (Insider.systemRules.call('getPaidProducts') || []).length
+      };
+
+      if (!Insider.fns.isUndefined(data)) {
+          this.log.data = [data];
+      }
+
+      if (this.isSameLastLog(id, data)) {
+          this.log.lc = this.lastLog.lc + 1 || 2;
+          this.storageData[this.storageData.length - 1] = this.log;
+      } else {
+          this.storageData.push(this.log);
+      }
+
+      Insider.storage.localStorage.set({
+          name: this.name,
+          value: this.storageData,
+          expires: this.expireTime
+      });
+  },
+  getLocalStorage() {
+      return Insider.storage.localStorage.get(this.name) || [];
+  },
+  isSameLastLog(id, data) {
+      this.isSameId = this.lastLog.id === id;
+      this.isSameCAS = this.lastLog.cas === Insider.storageAccessor.totalCartAmount();
+      this.isSamePPS = this.lastLog.pps === (Insider.storageAccessor.paidProducts() || []).length;
+      this.isSameCA = this.lastLog.ca === Insider.systemRules.call('getTotalCartAmount');
+      this.isSamePP = this.lastLog.pp === (Insider.systemRules.call('getPaidProducts') || []).length;
+      this.isSameData = Insider.fns.stringify((this.lastLog.data || [])[0]) === Insider.fns.stringify(data);
+
+      return this.isSameId && this.isSameData && this.isSameCAS && this.isSamePPS && this.isSameCA && this.isSamePP;
+  }
+};
+/* OPT-172116 END */
+
+/* SRTR-20278 START */
+function documentTrigger() {
+  setTimeout(function () {
+    Insider.eventManager.dispatch('cart:amount:update');
+  }, 250);
+}
+
+function parsePrice(stringPrice) {
+  var price = 0;
+
+  stringPrice = (stringPrice || '').toString();
+  price = stringPrice.replace(/[^0-9.,]/g, '');
+
+  if (price.slice(-3).indexOf(',') !== -1) {
+    price = parseFloat(stringPrice.replace(/[^0-9,]/g, '').replace(',', '.')) || 0;
+  } else if (price.slice(-3).indexOf('.') !== -1) {
+    price = parseFloat(stringPrice.replace(/[^0-9.]/g, '')) || 0;
+  } else {
+    price = parseFloat(stringPrice.replace(/[^0-9]/g, '')) || 0;
+  }
+
+  return price;
+}
+
+function compareProductListAndEventTrigger(newList, oldList) {
+  var dispatchEvent = function (data, bool) {
+    Insider.eventManager.dispatch('cart:count:update', {
+      product: data,
+      isAddedToCart: bool
+    });
+
+    Insider.storage.localStorage.set({
+      name: 'ins-temp-product-list',
+      value: Insider.utils.cart.getCartProductStorage()
+    });
+  };
+
+  var removedProducts = oldList.filter(function (oldProduct) {
+    return newList.filter(function (newProductControl) {
+      return oldProduct.id === newProductControl.id;
+    }).length === 0;
+  });
+
+  if (Insider.utils.cart.getCartProductStorage().length > 0) {
+    removedProducts.map(function (removedProduct) {
+      dispatchEvent(removedProduct, false);
+    });
+  } else if (removedProducts.length > 0) {
+    dispatchEvent(removedProducts[0], false);
+  }
+
+  newList.map(function (newProduct) {
+    var isOldListContainsNewProduct = oldList.filter(function (oldProduct) {
+      return oldProduct.id === newProduct.id;
+    }).length > 0;
+
+    if (isOldListContainsNewProduct) {
+      var quantityUpdatedProduct = oldList.filter(function (oldProduct) {
+        return oldProduct.id === newProduct.id && oldProduct.quantity !== newProduct.quantity;
+      })[0] || {};
+
+      if (quantityUpdatedProduct.id) {
+        if (quantityUpdatedProduct.quantity > newProduct.quantity) {
+          newProduct.quantity = quantityUpdatedProduct.quantity - newProduct.quantity;
+
+          dispatchEvent(newProduct, false);
+        } else {
+          newProduct.quantity = newProduct.quantity - quantityUpdatedProduct.quantity;
+
+          dispatchEvent(newProduct, true);
+        }
+      }
+    } else {
+      dispatchEvent(newProduct, true);
+    }
+  });
+}
+
+function setStorage(totalQuantity, totalAmount, productList, id) {
+  var oldProductList = Insider.storage.localStorage.get('ins-temp-product-list') || [];
+
+  Insider.utils.cart.storeCartProductStorage({
+    totalQuantity: totalQuantity,
+    productList: productList
+  });
+
+  Insider.storage.localStorage.set({
+    name: 'paid-products',
+    value: productList
+  });
+
+  Insider.storage.localStorage.set({
+    name: 'total-cart-amount',
+    value: parseFloat(totalAmount.toFixed(2)) || 0
+  });
+
+  x  
+
+  documentTrigger();
+  compareProductListAndEventTrigger(productList, oldProductList);
+}
+
+function setObserver(target, config, callback) {
+  var observer = new MutationObserver(function (mutations, observerObject) {
+    setTimeout(function () {
+      typeof callback === 'function' && callback(mutations, observerObject);
+    }, 100);
+  });
+
+  Insider.dom(target).length > 0 && observer.observe(target, config);
+}
+
+var cartPagePriceSelector = Insider.dom('span.totalPremium:visible:first');
+
+if (Insider.systemRules.call('isOnProductPage')) {
+  var selectedProduct = Insider.systemRules.call('getCurrentProduct') || {};
+
+  selectedProduct.price > 0 && Insider.storage.localStorage.set({
+    name: 'ins-last-selected-product',
+    value: selectedProduct
+  });
+}
+
+Insider.fns.onElementLoaded('span.totalPremium:visible', function () {
+  setObserver(cartPagePriceSelector.nodes[0], {
+    subtree: true,
+    characterData: true,
+  }, function () {
+    if (Insider.systemRules.call('isOnCartPage') || Insider.fns.hasParameter('addon')) {
+      setTimeout(function () {
+        Insider.storage.localStorage.set({
+          name: 'total-cart-amount',
+          value: parsePrice(cartPagePriceSelector.text())
+        });
+      }, 750);
+    } else if (Insider.systemRules.call('isOnProductPage')) {
+      var lastSelectedProduct = Insider.systemRules.call('getCurrentProduct') || {};
+
+      lastSelectedProduct.price > 0 && Insider.storage.localStorage.set({
+        name: 'ins-last-selected-product',
+        value: lastSelectedProduct
+      });
+    }
+  });
+
+  if (Insider.fns.hasParameter('addon')) {
+    var product = Insider.storage.localStorage.get('ins-last-selected-product') || {};
+
+    product.time = Insider.dateHelper.now();
+    product.cats = (((Insider.utils.getDataFromIO('basket', 'line_items', [])[0] || {})
+                     .product || {}).taxonomy || []).filter(Boolean);
+
+    product.price > 0 && setStorage(product.quantity,
+                                    parsePrice(cartPagePriceSelector.text()), [product],'hasparameter');
+  }
+}).listen();
+
+if (Insider.systemRules.call('isOnCartPage')) {
+  Insider.utils.cart.updateCartCount();
+  Insider.utils.cart.updateCartCookies();
+
+  documentTrigger();
+
+  setTimeout(function () {
+    var oldProductList = Insider.storage.localStorage.get('ins-temp-product-list') || [];
+    salesLog.track(`isoncartpage`, {
+      'newlist': Insider.systemRules.call('getPaidProducts').length,
+      'oldProductList': oldProductList.length
+    }); 
+    compareProductListAndEventTrigger(Insider.systemRules.call('getPaidProducts'), oldProductList);
+  }, 500);
+}
+
+Insider.eventManager.off('input.insChange', '.cmp-search__input')
+  .on('input.insChange', '.cmp-search__input',
+      Insider.fns.debounce(function () {
+  if ((Insider.dom('.cmp-search__input').val() || '').trim() !== '') {
+    Insider.eventManager.dispatch('init-manager:re-initialize');
+  }
+}, 500));
+
+if (Insider.systemRules.call('isOnAfterPaymentPage')) {
+  Insider.eventManager.once('visibilitychange.ins:refresh:after:payment', document, function () {
+    if (document.visibilityState === 'hidden') {
+      Insider.storage.set({
+        name: 'ins-after-payment-refresh-control',
+        value: true
+      });
+
+      setStorage(0, 0, [],'afterpaymentpage');
+    } else {
+      Insider.storage.remove('ins-after-payment-refresh-control');
+    }
+  });
+} else if (Insider.utils.getDataFromIO('page', 'type').toLowerCase() !== 'confirmation' &&
+           (Insider.storage.localStorage.get('ins-after-payment-refresh-control') || false)) {
+  Insider.storage.remove('ins-after-payment-refresh-control');
+}
+/* SRTR-20278 END */

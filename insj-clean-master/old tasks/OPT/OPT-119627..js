@@ -1,0 +1,1 @@
+Insider.dom('h1:contains(Page not found)').exists() || Insider.dom('h2:contains(No products found)').exists(); /* OPT-119627 */

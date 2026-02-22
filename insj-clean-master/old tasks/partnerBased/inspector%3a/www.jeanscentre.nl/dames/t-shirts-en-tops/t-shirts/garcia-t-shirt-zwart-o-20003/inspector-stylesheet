@@ -1,0 +1,6 @@
+.ins-center-minicart- {
+    left: 50%;
+    top: 50%;
+    right:  unset !important;
+    transform: translate(-50%, 50%);
+}

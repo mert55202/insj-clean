@@ -1,0 +1,19 @@
+span.insicon {
+    background-image: url("https://image.useinsider.com/defactotr/defaultImageLibrary/police-light-1669316696.png");
+}
+
+.inswrapper {
+    width: max-content;
+    display: flex;
+    position: absolute;
+    top: 5px;
+    left: 5px;
+    background: #fff;
+    z-index: 9;
+    padding: 2px 10px;
+    gap: 10px;
+}
+
+img.insicon {
+    width: 20px;
+}

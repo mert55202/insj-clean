@@ -1,0 +1,104 @@
+.ins-wrapper {
+    position: fixed;
+    top: 0;
+    right: 0;
+    background-color: #eee;
+    border-radius: 8px;
+    border: 1px solid #eee;
+    padding: 20px 15px;
+    display: inline-block;
+    width: 390px;
+    z-index: 999999;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.ins-form-group {
+    margin-bottom: 15px;
+    /* width: 48%; */
+}
+
+.ins-name-area {
+    display: flex;
+    justify-content: space-between;
+    gap: 15px;
+}
+
+h1.ins-title {
+    font-size: 24px;
+    text-align: center;
+    margin-bottom: 25px;
+}
+
+.ins-label:after {
+    background-image: url(data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxNiIgaGVpZ2h0PSIxNiI+PHBhdGggZmlsbD0iI0VFMDAwMCIgIGQ9Ik0wLDcuNTYybDEuMTE0LTMuNDM4YzIuNTY1LDAuOTA2LDQuNDMsMS42ODgsNS41OSwyLjM1QzYuMzk4LDMuNTUzLDYuMjM3LDEuNTQ0LDYuMjIsMC40NDdoMy41MTEgYy0wLjA1LDEuNTk3LTAuMjM0LDMuNi0wLjU1OCw2LjAwM2MxLjY2NC0wLjgzOCwzLjU2Ni0xLjYxMyw1LjcxNC0yLjMyNUwxNiw3LjU2MmMtMi4wNSwwLjY3OC00LjA2LDEuMTMxLTYuMDI4LDEuMzU2IGMwLjk4NCwwLjg1NiwyLjM3MiwyLjM4MSw0LjE2Niw0LjU3NWwtMi45MDYsMi4wNTljLTAuOTM1LTEuMjc0LTIuMDQxLTMuMDA5LTMuMzE2LTUuMjA2Yy0xLjE5NCwyLjI3NS0yLjI0NCw0LjAxMy0zLjE0Nyw1LjIwNiBsLTIuODU2LTIuMDU5YzEuODcyLTIuMzA3LDMuMjExLTMuODMyLDQuMDE3LTQuNTc1QzMuODQ5LDguNTE2LDEuODcyLDguMDYyLDAsNy41NjIiLz48L3N2Zz4K);
+    background-size: 10px 7px;
+    content: "";
+    display: inline-block;
+    vertical-align: super;
+    line-height: 1;
+    height: 7px;
+    width: 10px;
+}
+
+.ins-input {box-shadow: 0px 0 9px #ccc;}
+
+.ins-input input {
+    width: 100%;
+    padding: 10px;
+    border-radius: 5px;
+    border: none;
+}
+
+
+.ins-send-button {
+    display: flex;
+    justify-content: center;
+    margin-bottom: 15px;
+}
+
+label.ins-term {
+    min-height: 20px;
+    padding-left: 20px;
+    margin-bottom: 0;
+    font-weight: 400;
+    cursor: pointer;
+}
+
+.ins-form-checkbox {
+    margin-left: -20px !important;
+}
+
+.ins-product-area {
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-content: center;
+    justify-content: center;
+    align-items: center;
+    margin: 10px 0;
+}
+
+.ins-product-wrapper {
+    flex: unset;
+    width: 50%;
+    float: unset;
+    min-width: unset;
+    background-image: url(https://form.multinet.com.tr/themes/custom/multinet/img/multinet.png);
+    background-position-x: 0%;
+    background-position-y: 0%;
+    background-repeat: no-repeat;
+    background-position: 29% -2px;
+    height: 55px;
+    align-items: center;
+    display: flex;
+}
+
+.ins-blur-overlay {
+    position: fixed;
+    width: 100%;
+    height: 100%;
+    z-index: 999998;
+    backdrop-filter: blur(3px);
+}

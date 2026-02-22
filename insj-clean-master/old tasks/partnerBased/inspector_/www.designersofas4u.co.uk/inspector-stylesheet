@@ -1,0 +1,11 @@
+.ins-wrapper-cali {
+    text-align: center;
+}.ins-button {
+    color: #fff;
+    background-color: #f72e36;
+    border-color: transparent;
+}
+
+.ins-wrapper {
+    text-align: center;
+}

@@ -1,0 +1,25 @@
+.ins-text-12 {
+    font-weight: bold;
+}.ins-txt {
+    font-weight: bold;
+}span.ins-discount-price-c258 {
+    font-size: 14px;
+    font-weight: 700;
+}.ins-custom-badge {
+}
+
+.ins-custom-badge-text {
+    display: flex;
+    justify-content: center !important;
+    font-size: 0.876rem !important;
+    /* height: 37px; */
+    /* display: -webkit-box; */
+    overflow: hidden;
+    /* font-size: 0.875rem; */
+    text-align: center;
+    line-height: 1.36;
+    /* margin-bottom: 8px; */
+    text-overflow: ellipsis;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+}

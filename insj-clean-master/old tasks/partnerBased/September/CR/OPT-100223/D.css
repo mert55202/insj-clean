@@ -1,0 +1,106 @@
+/* OPT-99170 START */
+.ins-relative {
+    position: relative !important; 
+}
+/* OPT-99170 END */
+
+.ins-top-comment-wrapper-c39 {
+   height: auto;
+     /* OPT-99170 START */
+   right: 10px;
+    width: 50%;
+      z-index: 2;
+      bottom: 10% !important;
+     /* OPT-99170 END */
+   position: absolute;
+   background: #f1f1f1;
+   border: 1px solid #ccc;
+   border-radius: 25px;
+   padding: 5px 20px;
+}
+
+.ins-top-comment-wrapper-c39 .ins-top-header {
+   height: 57px;
+}
+
+.ins-top-comment-wrapper-c39 .ins-top-header h1 {
+   color: #000;
+   font-size: 20px;
+}
+
+.ins-top-comment-wrapper-c39 .ins-top-header h1 div {
+   display: inline-block;
+   white-space: nowrap;
+   text-overflow: ellipsis;
+   overflow: hidden;
+}
+
+.ins-top-comment-wrapper-c39 .ins-top-header h1 hr {
+   height: 1px;
+   border: 0;
+   border-top: 2px solid #000;
+   margin: 3px auto 0 auto;
+   padding: 0;
+}
+
+.ins-top-comment-wrapper-c39 .ins-top-header h2 {
+   font-size: 16px;
+   color: #000;
+   font-weight: normal;
+   position: relative;
+   white-space: nowrap;
+   text-overflow: ellipsis;
+   overflow: hidden;
+   width: 90%;
+   margin: 0 auto;
+}
+
+.ins-top-comment-wrapper-c39 .ins-comment-close {
+   position: absolute;
+   right: 12px;
+   font-size: 18px;
+   cursor: pointer;
+}
+
+.ins-top-comment-wrapper-c39 .ins-rating {
+   position: relative;
+   font-size: 20px;
+   color: #000;
+   bottom: 8px;
+}
+
+.ins-top-comment-wrapper-c39 .ins-rating span::before {
+   content: "\2605";
+   color: #000000;
+}
+
+.ins-top-comment-wrapper-c39 .ins-top-content {
+   line-height: 14px;
+   font-size: 11px;
+}
+
+.ins-top-comment-wrapper-c39 .ins-top-content span {
+   font-size: 14px;
+   color: #000;
+   font-weight: 590;
+   -webkit-line-clamp: 2;
+   -webkit-box-orient: vertical;
+   overflow: hidden;
+   text-overflow: ellipsis;
+   display: -webkit-box;
+}
+
+.ins-top-comment-wrapper-c39 .ins-top-content p {
+   margin-bottom: 0;
+   -webkit-line-clamp: 3;
+   -webkit-box-orient: vertical;
+   overflow: hidden;
+   text-overflow: ellipsis;
+   display: -webkit-box;
+}
+
+/* OPT-100223 START  */
+.ins-top-comment-wrapper-c39 .ins-top-more {
+   margin-top: 5px;
+}
+/* OPT-100223 END */

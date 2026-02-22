@@ -1,0 +1,57 @@
+/* OPT-209007 START */
+((self) => {
+    'use strict';
+
+    const getBuilderId = () => {
+        let id;
+
+        if (typeof customRuleDetail !== 'undefined') {
+            id = Number(customRuleDetail?.builderId);
+        }
+
+        if (!id) {
+            id = typeof arguments !== 'undefined' && Number(arguments?.[0]);
+        }
+
+        return id;
+    };
+    const builderId = getBuilderId();
+    const variationId = Insider.campaign.userSegment.getActiveVariationByBuilderId(builderId);
+
+    const definedDates = {
+        startDate: '24.10.2025',
+        endDate: '25.10.2025'
+    };
+
+    self.init = () => {
+        if (Insider.campaign.get(variationId ?? 0).hus ?
+            Insider.storage.get('ucd-segment-data')[builderId] : variationId) {
+            return self.checkDateRange();
+        }
+    };
+
+    self.checkDateRange = () => {
+        const { startDate, endDate } = definedDates;
+
+        const departureDate = self.formatDate(Insider.dom('#departureDate').val() ?? '');
+        const returnDate = self.formatDate(Insider.dom('#returnDate').val() ?? '');
+        const definedStartDate = self.formatDate(startDate);
+        const definedEndDate = self.formatDate(endDate);
+
+        return (departureDate >= definedStartDate && departureDate <= definedEndDate) &&
+            (returnDate >= definedStartDate && returnDate <= definedEndDate);
+    };
+
+    self.formatDate = (dateString) => {
+        const [day, month, year] = dateString.split('.');
+
+        if (!dateString) {
+            return false;
+        }
+
+        return Insider.dateHelper.getTime(`${ year }-${ month.padStart(2, '0') }-${ day.padStart(2, '0') }`);
+    };
+
+    return self.init();
+})({});
+/* OPT-209007 END */

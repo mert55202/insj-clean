@@ -1,0 +1,129 @@
+.inline-resolution {
+    width: 100% !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    max-width: 100% !important;
+}
+
+.ins-preview-wrapper {
+    z-index: 1;
+}
+
+.ins-preview-wrapper .ins-notification-content {
+    background-color: #ffffff;
+    overflow: hidden;
+}
+
+.ins-preview-wrapper .ins-social-proof-inline.ins-img-active {
+    width: 395px;
+}
+.ins-preview-wrapper .ins-social-proof-inline.ins-img-passive {
+    width: 320px;
+}
+
+.ins-preview-wrapper .ins-social-proof-inline {
+    align-items: stretch;
+    display: flex;
+    position: relative;
+}
+
+.ins-preview-wrapper .change-image {
+    background: #5F46F9;
+}
+
+.ins-preview-wrapper img {
+    height: 60px !important;
+    max-height: 200px !important;
+    max-width: 200px !important;
+    width: auto;
+}
+.ins-preview-wrapper .ins-image-wrap {
+    align-self: stretch;
+}
+
+.ins-preview-wrapper .ins-image-wrap.ins-img-active {
+    display: block;
+}
+
+.ins-preview-wrapper .ins-image-wrap.ins-img-passive {
+    display: none;
+}
+
+.ins-preview-wrapper .change-image {
+    background: #5F46F9;
+    height: 80px;
+}
+
+.ins-preview-wrapper .ins-image-wrap .ins-element-content {
+    align-content: center;
+    align-items: center;
+    align-self: stretch;
+    display: flex;
+    height: 100%;
+    justify-content: center;
+    min-height: 40px;
+    min-width: 40px;
+    overflow: hidden;
+    width: inherit;
+}
+
+.ins-preview-wrapper .ins-adaptive-description {
+    align-self: center;
+    color: #2C3546;
+    font-family: "Insider-Open Sans", sans-serif;
+    font-size: 13px;
+    font-style: normal;
+    font-weight: 400;
+    line-height: normal;
+    max-height: 100px;
+    overflow: hidden;
+    padding: 10px 30px 10px 10px;
+    text-align: left;
+    width: 100%;
+    word-wrap: break-word;
+}
+
+.ins-preview-wrapper .ins-adaptive-close-button-wrap {
+    align-items: center;
+    border-style: none !important;
+    display: #{{Close Button}};
+    font-family: sans-serif;
+    font-weight: 100;
+    height: 10px;
+    justify-content: center;
+    line-height: 10px;
+    position: absolute;
+    right: 10px;
+    top: 10px;
+    width: 10px;
+    z-index: 2147483647;
+}
+
+.ins-preview-wrapper .ins-adaptive-close-button {
+    cursor: pointer;
+    font-size: 20px;
+    text-align: center;
+    width:28px;
+}
+
+.ins-preview-wrapper .ins-dynamic-element-tag b {
+    color: inherit;
+}
+
+.ins-preview-wrapper .ins-editable .ins-dynamic-span,
+.ins-preview-wrapper .ins-editable span {
+    font-size: inherit;
+    line-height: inherit;
+}
+
+.ins-preview-wrapper  a.ins-element-link {
+    width: inherit !important;
+    height: inherit !important;
+    color: inherit !important;
+    display: flex !important;
+}
+/* OPT-207607-START */
+.ins-display-none {
+    display: none !important;
+}
+/* OPT-207607-END */

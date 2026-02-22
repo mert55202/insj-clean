@@ -1,0 +1,39 @@
+.ins-preview-wrapper-532 .ins-add-product-to-cart-button:hover {
+    background: #008072 !important;
+    box-shadow: 0 5px 10px rgb(1 157 167 / 30%);
+}
+
+.ins-preview-wrapper-532 .ins-add-product-to-cart-button:hover i {
+    color: var(--pure-white) !important;
+}
+
+.ins-preview-wrapper-532 .ins-add-product-to-cart-button .tooltiptext {
+    visibility: hidden;
+    width: 120px;
+    background-color: black;
+    color: #fff;
+    text-align: center;
+    border-radius: 6px !important;
+    padding: 10px 0;
+    position: absolute;
+    z-index: 9;
+    bottom: 150%;
+    /* left: 50%; */
+    /* margin-left: -60px; */
+    font-size: 12px;
+}
+
+.ins-preview-wrapper-532 .ins-add-product-to-cart-button .tooltiptext::after {
+  content: "";
+  position: absolute;
+  top: 100%;
+  left: 50%;
+  margin-left: -5px;
+  border-width: 5px;
+  border-style: solid;
+  border-color: black transparent transparent transparent;
+}
+
+.ins-preview-wrapper-532 .ins-add-product-to-cart-button:hover .tooltiptext {
+    visibility: visible;
+}

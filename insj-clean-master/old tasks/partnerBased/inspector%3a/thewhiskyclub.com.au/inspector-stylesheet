@@ -1,0 +1,8 @@
+.ins-preview-wrapper.ins-preview-wrapper-37.sticky {
+    position: fixed;
+    top: 85px;
+    width: 100%;
+    z-index: 7;
+    /* left: 50%; */
+    /* transform: translateX(-50%); */
+}

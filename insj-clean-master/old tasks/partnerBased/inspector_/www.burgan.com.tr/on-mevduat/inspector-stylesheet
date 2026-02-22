@@ -1,0 +1,14 @@
+span.ins-close-c301 {
+    position: absolute;
+    right: 10px;
+    top: 5px;
+    font-size: 16px;
+    font-weight: bold;
+    height: 20px;
+    line-height: 20px;
+    font-family: sans-serif;
+}
+
+span.ins-daily-view-c301 {
+    font-weight: bold;
+}

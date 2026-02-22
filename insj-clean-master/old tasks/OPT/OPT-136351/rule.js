@@ -1,0 +1,1 @@
+((window.innerWidth > 0) ? window.innerWidth : screen.width) < 700; /* OPT-136351 */

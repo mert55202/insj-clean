@@ -1,0 +1,12 @@
+.ins-wrapper {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    font-size: 18px;
+    font-family: 'Chevron';
+}
+
+span.ins-redirect-text {
+    color: #57bdfd;
+    cursor: pointer;
+}

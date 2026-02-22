@@ -1,0 +1,58 @@
+/* OPT-102336 START */
+var isMobile = Insider.browser.isMobile();
+
+var ajaxListenerForPayload = function (callback) {
+    'use strict';
+
+    var oldSend = XMLHttpRequest.prototype.send;
+
+    XMLHttpRequest.prototype.send = function (data) {
+        function handler() {
+            if (this.readyState === 4 && this.status === 200 && typeof callback === 'function') {
+                callback(this.responseURL, this.responseText, data);
+            }
+        }
+
+        this.removeEventListener('readystatechange', handler);
+        this.addEventListener('readystatechange', handler.bind(this));
+
+        oldSend.apply(this, arguments);
+    };
+};
+
+ajaxListenerForPayload(Insider.fns.throttle(function (url, response, data) {
+    if (url.indexOf('carrier.useinsider.com/v2/form/save-questionnaire/marksandspencertr') > -1) {
+
+        var payload = JSON.parse(data);
+        var questionId = isMobile ? '2462014610066' : '6179636329368';
+
+        (payload || {}).campaign_id = isMobile ? 1555 : 1553;
+        ((payload || {}).form_data || []).push(
+            {
+                type: 'text',
+                id: questionId,
+                text: 'e-mail',
+                options: [
+                    {
+                        id: questionId,
+                        text: Insider.utils.getDataFromIO('user', 'email'),
+                        type: 'text',
+                    }
+                ],
+                questionId: questionId,
+                required_question: 'true'
+            }
+        );
+
+        Insider.request.post({
+            url: 'https://carrier.useinsider.com/v1/form/save-questionnaire/marksandspencertr',
+            headers: {
+                'Content-Type': 'application/json'
+            },
+            data: JSON.stringify(payload)
+        });
+    }
+}), 1000);
+
+true;
+/* OPT-102336 END */

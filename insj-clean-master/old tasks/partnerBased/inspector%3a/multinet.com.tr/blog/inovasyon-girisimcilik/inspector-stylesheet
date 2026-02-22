@@ -1,0 +1,13 @@
+@media only screen and (max-width: 1300px) {
+  .ins-title {
+    font-size: 20px;
+  }
+
+  .ins-popup-wrapper-c2 {
+      padding: 0 15px;
+  }
+
+  .ins-label {
+      font-size: 12px;
+  }
+}

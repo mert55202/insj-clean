@@ -1,0 +1,10 @@
+.ins-youtube-wrapper-undefined.sp-custom-undefined.-\31 {}
+
+.ins-youtube-wrapper-undefined {
+    margin-top: 20px;
+}
+
+.ins-youtube-wrapper-undefined iframe {
+    width: 100%;
+    height: 100%;
+}

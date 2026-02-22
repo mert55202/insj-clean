@@ -1,0 +1,1 @@
+return Insider.dateHelper.getTime() + ' - ' + window.location.pathname;

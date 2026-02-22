@@ -1,0 +1,1 @@
+Insider.dom('.review-rating-product-count').text(); /* OPT-101558 */

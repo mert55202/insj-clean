@@ -1,0 +1,6 @@
+.ins-btn-1 {
+    background: black;
+    color: #fff !important;
+    padding: 10px;
+    border-radius: 5px !important;
+}

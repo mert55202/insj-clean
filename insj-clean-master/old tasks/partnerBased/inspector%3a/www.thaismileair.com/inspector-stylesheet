@@ -1,0 +1,13 @@
+.ins-covid-badge {
+    background: red;
+    color: white;
+    width: 60px;
+    position: absolute;
+    top: -15px;
+    left: 35%;
+    height: 25px;
+    text-align: center;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}

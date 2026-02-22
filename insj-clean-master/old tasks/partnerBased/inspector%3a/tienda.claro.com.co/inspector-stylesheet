@@ -1,0 +1,11 @@
+.ins-cali {
+    width: 130px;
+    height: 45px;
+    background: #ef3829;
+    color: #fff;
+    margin-bottom: 10px !important;
+    padding: 10px !important;
+    z-index: 999999;
+    position: absolute;
+    right: 0;
+}

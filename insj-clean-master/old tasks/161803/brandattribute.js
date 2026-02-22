@@ -1,0 +1,1 @@
+Insider.dom('.product__brand a').text().trim(); /* OPT-161803 */

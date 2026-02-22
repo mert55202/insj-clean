@@ -1,0 +1,74 @@
+.ins-popup-trigger-undefined {
+    z-index: 9999;
+    position: fixed;
+    bottom: 0px;
+    background: #ffffff;
+    color: #438bcc;
+    box-shadow: 0 12px 54px 0 rgb(0 0 0 / 50%);
+    right: 96px;
+    display: flex !important;
+    transition: right 0.01s ease-in-out;
+    text-align: center;
+    border-radius: 10px;
+    margin: auto;
+    align-items: center;
+    cursor: pointer;
+}
+
+.ins-trigger-image-undefined {
+    height: auto;
+    width: 46px;
+    margin-top: 0px !important;
+    padding-bottom: 0px !important;
+}
+
+undefined {
+    text-align: center;
+    color: red;
+}
+
+undefined {
+    text-align: center;
+    color: red;
+}
+
+undefined {
+    text-align: center;
+    color: red;
+}
+
+undefined {
+    text-align: center;
+    color: red;
+}
+
+undefined {
+    text-align: center;
+    color: red;
+}
+
+undefined {
+    text-align: center;
+    color: red;
+}
+
+undefined {
+    text-align: center;
+    color: red;
+}
+
+@media screen and (max-width: 700px) {
+    .ins-popup-trigger-undefined {
+        left: 0;
+        right: 0;
+    }
+
+    @media screen and (min-width: 701px) {
+        .ins-popup-trigger-undefined {
+            width: 326px !important;
+            padding: 0px 20px;
+            bottom: 0px;
+            height: 70px;
+            margin: auto;
+            padding: 0px 10px 0px 0px
+        }

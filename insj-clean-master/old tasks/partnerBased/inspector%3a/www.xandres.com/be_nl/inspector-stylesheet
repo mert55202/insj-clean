@@ -1,0 +1,17 @@
+a.ins-continue-button-123 {
+    background: #fff none;
+    border: 1px solid #fff;
+    color: #000;
+    cursor: pointer;
+    display: inline-block;
+    font: 300 1.6rem/1.8rem 'Futura PT','Helvetica Neue',Helvetica,Arial,sans-serif;
+    box-sizing: border-box;
+    vertical-align: middle;
+    width: 100%;
+    text-align: center;
+    margin-top: 15px;
+    text-decoration: none;
+    line-height: 1.8rem;
+    padding: 15px 17px;
+    font-size: 1.6rem;
+}

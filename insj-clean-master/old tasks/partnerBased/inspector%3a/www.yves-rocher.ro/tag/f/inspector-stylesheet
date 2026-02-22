@@ -1,0 +1,10 @@
+.ins-cali-badge {
+    position: absolute;
+    right: 0;
+    z-index: 1;
+    top: 25%;
+}img.ins-img-cali {
+    width: 5vw;
+    float: left;
+    margin: 5px 10px 0;
+}

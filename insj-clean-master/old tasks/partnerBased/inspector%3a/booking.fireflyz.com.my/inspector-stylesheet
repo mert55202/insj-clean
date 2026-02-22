@@ -1,0 +1,9 @@
+.ins-text-c105 {}span.ins-text {}.ins-discount-wrapper-c105 span.ins-text {
+    background: red;
+    align-items: center;
+    color: white;
+    border-radius: 5px;
+    padding: 5px;
+    font-size: 12px;
+    font-weight: 600;
+}

@@ -1,0 +1,143 @@
+.ins-offer-detail {
+    display: none;
+    background: url('https://image.useinsider.com/chemistwarehouse/defaultImageLibrary/Desktop-Imagewocta-1651491690.png');
+    height: 389px;
+    width: 100%;
+    background-size: cover;
+    justify-content: center;
+    align-items: flex-end;
+    background-repeat: no-repeat;
+}
+
+.ins-offer.ins-active {
+    display: flex !important;
+}
+
+.ins-offer {
+    width: 100%;
+    height: 60px;
+    display: none;
+    justify-content: center;
+    align-items: center;
+    gap: 30px;
+    background: url('https://image.useinsider.com/chemistwarehouse/defaultImageLibrary/Desktop-collapse-1651813417.png');
+    background-size: contain;
+    color: #fff;
+}
+
+.ins-offer img {
+    width: 100%;
+    height: 100%;
+}
+
+.ins-title {
+    font-style: normal;
+    font-weight: 800;
+    font-size: 16px;
+    line-height: 19px;
+    background: linear-gradient(90deg, #FAEA26 -6.6%, #FF8A00 1.32%, #56CCF2 4.61%, #2F80ED 7.96%, #674587 10.21%, #FFB6D7 13.88%, #FD73B2 16.2%, #E80000 18.91%, #A70E13 21.95%, #27AE60 26.77%, #FFFFFF 30.5%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    text-fill-color: transparent;
+}
+
+.ins-show-offer {
+    font-style: normal;
+    font-weight: 800;
+    font-size: 16px;
+    line-height: 19px;
+    text-decoration-line: underline;
+}
+
+.ins-offer-detail.ins-active {
+    display: flex !important;
+}
+
+.ins-close-button {
+    position: absolute;
+    top: 22px;
+    right: 20%;
+    font-weight: 800;
+    font-size: 16px;
+    line-height: 19px;
+/* identical to box height */
+    text-decoration-line: underline;
+    color: #FFFFFF;
+}
+
+.ins-content {
+    width: 60%;
+}
+
+a.ins-main-button {
+    font-weight: 800;
+    font-size: 16px;
+    line-height: 19px;
+/* identical to box height */
+    color: #FFFFFF;
+
+
+/* Inside auto layout */
+    box-sizing: border-box;
+
+/* Auto layout */
+    display: flex;
+    flex-direction: row;
+    align-items: flex-start;
+    justify-content: center;
+    padding: 15px 20px;
+    background: #000000;
+    border: 1px solid #FFFFFF;
+    border-radius: 10px;
+
+/* Inside auto layout */
+    flex: none;
+    order: 0;
+    flex-grow: 0;
+    width: 156px;
+    height: 49px;
+}
+
+.ins-main-buttons-wrapper {
+    display: flex;
+    gap: 20px;
+    justify-content: center;
+}
+
+.ins-quicklinks-wrapper {
+    margin: 40px 0;
+    display: flex;
+    gap: 20px;
+}
+
+.ins-quicklinks-button {
+    font-weight: 700;
+    font-size: 14px;
+    line-height: 16px;
+    color: #FFFCE9;
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    align-items: center;
+    padding: 10px 20px;
+    width: 96px;
+    height: 26px;
+    background: #2E984D;
+    border-radius: 25px;
+
+/* Inside auto layout */
+    flex: none;
+    order: 0;
+    flex-grow: 0;
+}
+
+span.ins-quicklinks-text {
+    font-weight: 400;
+    font-size: 14px;
+    line-height: 16px;
+    display: flex;
+    align-items: center;
+    text-align: center;
+    color: #FFFFFF;
+}

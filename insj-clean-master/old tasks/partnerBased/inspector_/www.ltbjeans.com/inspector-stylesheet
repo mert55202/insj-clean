@@ -1,0 +1,10 @@
+div#editable-text-1454703513229 {
+    color: white;
+    font-size: 1.5em;
+    font-weight: 600;
+    /* width: 60%; */
+    overflow: hidden;
+    text-align: center;
+    padding: 10px 0;
+}
+}

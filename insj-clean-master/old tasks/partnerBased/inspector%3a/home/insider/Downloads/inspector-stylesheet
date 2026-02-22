@@ -1,0 +1,3 @@
+.ins-mail-recommendation-body {
+    display: flex;
+}

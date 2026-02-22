@@ -1,0 +1,6 @@
+div {}
+
+.ins-kazanciniz {
+    font-weight: normal;
+    font-size: 1.1rem;
+}

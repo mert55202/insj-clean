@@ -1,0 +1,484 @@
+.ins-preview-wrapper .ins-content-wrapper strong {
+    color: inherit;
+}
+
+.ins-preview-wrapper input::placeholder {
+    opacity: 1 !important;
+    color: gray !important;
+}
+
+#ins-email-collection-adaptive {
+    float: left;
+    width: 288px;
+}
+
+.ins-notification-content {
+    width: 288px !important;
+    display: inline-block !important;
+    height: auto !important;
+    margin: 10px;
+    max-width: 100%;
+    background-position: center center;
+    background-repeat: no-repeat;
+}
+
+.ins-notification-content a {
+    color: inherit !important;
+    display: block;
+    position: relative;
+}
+
+.ins-element-close-button {
+    display: #{{Close Button}} !important;
+top: 10px;
+right: 16px;
+font-size: 28px;
+color: #333;
+position: absolute;
+z-index: 1;
+}
+
+.ins-close-button-icon {
+    display: inline-block;
+    font-size: inherit;
+    text-rendering: auto;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    transform: translate(0, 0);
+    color: inherit;
+}
+
+.ins-close-button-icon:before {
+    content: "\00d7";
+    color: inherit;
+    cursor: pointer;
+    font-size: inherit;
+    font-family: Arial,sans-serif;
+    line-height: 1;
+}
+
+.ins-element-link {
+    width: 100%;
+    height: 100%;
+    color: inherit;
+}
+
+.ins-adaptive-title .ins-element-content,
+.ins-adaptive-description .ins-element-content {
+    height: auto;
+    margin: 0 auto;
+    padding: 0;
+    box-sizing: border-box;
+    color: rgb(95, 95, 95);
+}
+
+.ins-adaptive-email input {
+    background-color: #{{Input Fill}};
+width: 100%;
+height: 45px;
+margin: 0;
+border: 1px solid #d4d6d4;
+font-size: 16px;
+color: #c5c5c5;
+padding: 0 15px;
+box-sizing: border-box;
+border-radius: 3px;
+outline: none;
+display: block;
+}
+
+.ins-adaptive-title,
+.ins-adaptive-description,
+.ins-adaptive-question,
+.ins-adaptive-button {
+    margin: auto;
+    margin-top: 10px;
+    color: #FFFFFF;
+}
+
+.ins-adaptive-title .ins-element-content,
+.ins-adaptive-description .ins-element-content {
+    outline: none;
+    word-wrap: break-word;
+    text-align: center;
+}
+
+.ins-adaptive-title .ins-element-content {
+    font-size: 24px;
+    font-weight: 700;
+}
+
+.ins-adaptive-description .ins-element-content {
+    font-size: 14px;
+}
+
+.ins-adaptive-button .ins-element-content {
+    /* OPT-107264 START */
+    width: 200px;
+    border-radius: 10px !important;
+    border: 2px solid #000000;
+    /* OPT-107264 END */
+    height: 40px;
+    padding: 8px;
+    margin: 0 auto;
+    opacity: 1;
+    background-color: rgb(90, 191, 247);
+    font-size: 16px;
+    text-align: center;
+    display: table;
+    vertical-align: middle;
+}
+
+.ins-slider {
+    width: 95%;
+    overflow: hidden;
+    border-radius: 20px !important; /* OPT-107264 */
+}
+
+.ins-slider-page {
+    float: left;
+    visibility: hidden;
+}
+
+.ins-slider-page.ins-active-slide {
+    float: left;
+    visibility: visible;
+}
+
+.ins-slider-container {
+    overflow: hidden;
+    transform: translate3d(0,0,0);
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    -webkit-transition: transform 0.5s ease;
+    -moz-transition: transform 0.5s ease-in;
+    -ms-transition: transform 0.5s ease-in;
+    -o-transition: transform 0.5s ease-in;
+    transition: transform 0.5s ease-in;
+    width: 576px !important;
+    /* OPT-107264 START */
+    background-color: #fff4f8;
+    height: 400px;
+    /* OPT-107264 END */
+}
+
+#ins-slide-page-1 {
+     /* OPT-107264 START */
+    padding: 15px 0;
+    margin-right: 10px;
+    /* OPT-107264 END */
+    margin-top: 0px;
+    position: relative;
+}
+
+.ins-slider-padding {
+    /* OPT-107264 START */
+    padding: 0px 10px;
+    width: 243px;
+    height: 400px;
+    margin-left: 16px;
+    /* OPT-107264 END */
+}
+
+.ins-checkbox {
+    float: left;
+    margin-top: 9px;
+}
+
+.ins-checkbox-text {
+    float: left;
+    font-size: 11px;
+    width: 100%;
+    margin-top: 7px;
+    color:#333;
+}
+
+.ins-element-content {
+    outline: none;
+    width: 100%;
+    text-align: center;
+}
+
+.ins-checkbox-text .ins-element-content {
+    text-align: left;
+}
+
+.ins-notification {
+    height: auto !important;
+}
+
+.ins-flex-centered-container {
+    display: flex !important;
+    align-items: center;
+}
+
+#ins-question-group-form input {
+    outline: none;
+    color: #333;
+}
+
+.ins-validation-error {
+    border: 1px solid red !important;
+}
+
+.ins-material-checkbox {
+    -webkit-tap-highlight-color: transparent;
+    -webkit-touch-callout: none;
+    -webkit-user-select: none;
+    -khtml-user-select: none;
+    -moz-user-select: none;
+    -ms-user-select: none;
+    user-select: none;
+    float: left;
+    border: none !important;
+    margin: 0px !important;
+    padding: 0px !important;
+    height: 25px;
+}
+.ins-checkbox-default:not(:checked),
+.ins-checkbox-default:checked {
+    opacity: 0;
+    position: absolute;
+}
+
+.ins-checkbox-default ~ label {
+    display: inline-block !important;
+    position: relative;
+    cursor: pointer;
+    height: 16px !important;
+    padding-left: 22px !important;
+    padding-top: 4px;
+    margin: 0 !important;
+}
+
+.ins-checkbox-default ~ label:before {
+    transform: translateZ(0);
+    transition: all .2s ease-in-out;
+}
+
+.ins-checkbox-default ~ label:before,
+.ins-checkbox-default ~ label:after {
+    position: absolute;
+    content: "";
+    left: 0;
+    border-radius: 3px;
+    display: block !important;
+}
+
+.ins-checkbox-default:not(:checked) ~ label:before {
+    width: 8px;
+    height: 12px;
+    border: 2px solid transparent;
+    top: 1px;
+    left: 0;
+    -webkit-transform: rotateZ(37deg) translate3d(0, 0, 0);
+    transform: rotateZ(37deg) scale(0.1);
+    -webkit-transform-origin: 20% 40%;
+    transform-origin: 100% 100%;
+}
+
+.ins-checkbox-default:not(:checked) ~ label:after {
+    width: 16px;
+    height: 16px;
+    background-color: transparent;
+    border: 2px solid #{{Border}} !important;
+    z-index: 0;
+}
+
+.ins-material-checkbox > .ins-checkbox-default:checked ~ label:before {
+    top: 5px;
+    left: -1px;
+    width: 8px;
+    height: 12px;
+    border-top: 2px solid transparent;
+    border-left: 2px solid transparent;
+    border-bottom: 2.5px solid white;
+    border-right: 2.5px solid white;
+    background-color: transparent !important;
+    z-index: 1;
+    backface-visibility: hidden;
+    transform: rotateZ(37deg) scale(1);
+    -webkit-transform-origin: 100% 100%;
+    transform-origin: 100% 100%;
+}
+
+.ins-checkbox-default:checked ~ label:after {
+    width: 16px;
+    height: 16px;
+    background-color: #{{Fill}} !important;
+    border: 2px solid #{{Fill}} !important;
+}
+
+.ins-checkbox-default.ins-validation-error:not(:checked) ~ label:after {
+    border-color: red !important;
+}
+
+.ins-thank-you-page-banner {
+    background-color: #2ec33c;
+    width: 100%;
+    height: 38px;
+    margin-bottom: 15px;
+    position: relative;
+}
+
+.ins-preview-wrapper .ins-wrap-success-icon {
+    width: 38px;
+    height: 38px;
+    margin: 0 auto 10px;
+    border-radius: 100% !important;
+    overflow: hidden;
+}
+
+.ins-preview-wrapper .ins-element-wrap .ins-thank-you-page-logo {
+    border-radius: 50% !important;
+    width: 38px;
+    height: 38px;
+    position: absolute;
+    left: 50%;
+    text-align: center;
+    margin-left: -19px;
+}
+
+.ins-thank-you-page-logo:after {
+    position: absolute;
+    display: block;
+    content: '';
+    width: 11px;
+    height: 19px;
+    top: 53%;
+    right: 20px;
+    margin-top: -3px;
+    border-bottom: 3px solid #fff;
+    border-right: 3px solid #fff;
+    transform: rotate(38deg) translateY(-66%);
+}
+
+.ins-thank-you-main-title {
+    font-family: inherit;
+    font-size: 24px;
+    font-weight: bold;
+    text-align: center;
+    color: #48d175;
+}
+
+.ins-thank-you-main-title .ins-editable-text {
+    text-align: center;
+}
+
+.ins-thank-you-sub-title {
+    font-family: inherit;
+    font-size: 12px;
+    text-align: center;
+    color: #5f5f5f;
+}
+
+.ins-adaptive-thank-you-sub-title-cont {
+    margin-top: 10px; /* OPT-107264 */
+}
+
+.ins-checkbox-text .ins-element-editable {
+    display: inline;
+}
+
+div[data-required-question=false] .ins-required-indicator {
+    display: none;
+}
+
+/* OPT-107264 START */
+div#ins-notification {
+    border-radius: 25px !important;
+}
+select:required:invalid {
+  color: gray !important;
+}
+
+.ins-gender-select, .ins-platform-select  {
+    height: 40px;
+    padding: 0px 10px;
+    margin-top: 7px;
+    font-size: 14px;
+    border-radius: 5px;
+    border-color: #d4d6d4;
+    font-weight: normal !important;
+    font-family: Tahoma !important;
+    text-align: left !important;
+    background-color: rgb(255, 255, 255);
+    color: #333;
+    background-image: linear-gradient(45deg, transparent 50%, gray 50%), linear-gradient(135deg, gray 50%, transparent 50%), linear-gradient(to right, #ccc, #ccc);
+    background-position: calc(100% - 20px) calc(1em + 2px), calc(100% - 15px) calc(1em + 2px), calc(100% - 2.5em) 0.5em;
+    background-size: 5px 5px, 5px 5px, 1px 1.5em;
+    background-repeat: no-repeat;
+    -webkit-appearance: none;
+}
+
+.ins-custom-option {
+    font-family: Tahoma;
+    color: #333 !important;
+}
+
+.ins-custom-coupon-code {
+    color: #000000;
+    font-weight: bold;
+    font-size: 21px;
+    text-align: center !important;
+    margin-top: 10px;
+    padding: 10px;
+    border: 3px dashed #d4d6d4;
+    background-color: #ffffff;
+}
+
+.ins-custom-copy-button {
+    margin-top: 10px;
+    width: 80%;
+    text-align: center !important;
+    background: #ffffff;
+    color: #000000;
+    font-weight: bold;
+    padding: 8px;
+    border-radius: 10px !important;
+    cursor: pointer;
+    border: 1px solid #000000;
+    margin-left: 30px;
+}
+
+.ins-background-image {
+    position: absolute;
+    left: 0;
+    top: 0;
+    height: 525px;
+}
+
+.ins-thank-you-header {
+    width: 100%;
+}
+
+.ins-popUp-header {
+    width: 80%;
+    margin-left: 22px;
+    margin-top: 10px;
+}
+
+.ins-thank-you-sub-title:before {
+    content: "•";
+    color: black;
+    font-size: 20px;
+}
+
+#ins-question-group-form, .ins-thank-you-header {
+    margin-top: 95px !important;
+}
+
+.ins-gift-box-image {
+    width: 50%;
+    position: absolute;
+    top: -24px;
+    left: 75px;
+}
+
+#ins-wrap-question-1670537381016, #ins-wrap-question-1670537378752 {
+    display: none !important;
+    position: absolute;
+}
+
+/* OPT-107264 END */

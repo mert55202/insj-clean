@@ -1,0 +1,9 @@
+.ins-arrow {
+    height: 59px;
+}
+
+.ins-arrows-wrapper {
+    display: flex;
+    width: 100%;
+    justify-content: space-between;
+}

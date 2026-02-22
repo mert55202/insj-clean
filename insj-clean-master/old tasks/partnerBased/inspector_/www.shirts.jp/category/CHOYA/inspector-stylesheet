@@ -1,0 +1,5 @@
+.ins-banner-wrapper {
+    text-align: left;
+    max-width: 670px;
+    grid-area: banner;
+}

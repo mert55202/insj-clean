@@ -1,0 +1,30 @@
+.favNum.ins-fav-count-c34 {
+    display: none;
+}.favNum {
+    position: absolute;
+    top: 0;
+    right: 25px;
+    background: #000;
+    text-align: center;
+    color: #fff;
+    display: grid;
+    line-height: 15px;
+    width: 15px;
+    font-size: 13px;
+    height: 15px;
+    border-radius: 100%;
+}.favUrunSayisi {
+    display: grid;
+    text-align: center;
+    color: #fff;
+    position: absolute;
+    width: 15px;
+    height: 15px;
+    line-height: 15px;
+    font-size: 13px;
+    font-weight: 500;
+    background: #000;
+    border-radius: 100%;
+    top: 0;
+    right: 30px;
+}

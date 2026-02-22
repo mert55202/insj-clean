@@ -1,0 +1,35 @@
+.ins-discount-badge-wrapper {
+    background: #fff;
+    border: 2px solid #E31936;
+    border-radius: 100%;
+    width: 45px;
+    height: 45px;
+    position: absolute;
+    top: -20px;
+    left: -10px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.ins-discount-content {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    font-weight: 600;
+    color: #E31936;
+    height: 30px;
+}
+
+span.ins-discount-text {
+    font-weight: 600;
+    font-size: 1rem;
+    height: min-content;
+}
+
+span.ins-discount {
+    font-size: 70%;
+    text-align: center;
+    margin-top: -7px;
+}

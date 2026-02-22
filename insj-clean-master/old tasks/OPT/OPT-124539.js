@@ -1,0 +1,1 @@
+((Insider.utils.getDataFromDataLayer('page') || {}).type || '') === 'home'; /* OPT-124539 */

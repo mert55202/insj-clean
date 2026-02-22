@@ -1,0 +1,11 @@
+
+.ins-preview-wrapper-4 .ins-inline-versus-header .ins-element-text a:after {
+        content: '';
+        background: #ed1b24;
+        width: 10%;
+        position: absolute;
+        left: 0;
+        top: 37px;
+        height: 5px;
+}
+}

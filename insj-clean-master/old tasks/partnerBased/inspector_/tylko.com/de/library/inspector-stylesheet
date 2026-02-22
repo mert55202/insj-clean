@@ -1,0 +1,5 @@
+.ins-button-wrapper-undefined {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}

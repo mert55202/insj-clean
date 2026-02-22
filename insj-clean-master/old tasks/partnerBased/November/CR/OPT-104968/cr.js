@@ -1,0 +1,1 @@
+Insider.fns.hasParameter('favourite-products') && Insider.dom('.js-no-favorites.no-favorites').hasClass('hidden'); /* OPT-104968 */

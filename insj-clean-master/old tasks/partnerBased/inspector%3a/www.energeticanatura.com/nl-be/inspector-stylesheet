@@ -1,0 +1,20 @@
+.ins-badge-cali {
+    display: flex;
+    align-items: center;
+}
+
+span.ins-colored-text {
+    color: #88c200;
+    font-weight: 500;
+}
+
+span.ins-text {
+    font-weight: 400;
+    font-size: 1.6rem;
+    line-height: 2.21538rem;
+}
+
+.ins-badge-cali > img {
+    width: 30px !important;
+    margin-right: 10px;
+}

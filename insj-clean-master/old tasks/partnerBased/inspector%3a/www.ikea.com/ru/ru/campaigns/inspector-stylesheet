@@ -1,0 +1,5 @@
+.ins-input-wrapper #ins-dropdown {
+    /* height: 200px; */
+}select {}.ins-image-slider {
+    width: 80%;
+}

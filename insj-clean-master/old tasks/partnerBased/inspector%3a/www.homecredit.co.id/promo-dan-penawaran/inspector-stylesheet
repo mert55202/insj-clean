@@ -1,0 +1,6 @@
+.ins-display-button {}.ins-display-button {
+    width: 200px;
+    position: fixed;
+    right: 15px;
+    top: 50%;
+}

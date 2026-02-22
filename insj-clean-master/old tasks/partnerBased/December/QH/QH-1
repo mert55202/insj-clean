@@ -1,0 +1,223 @@
+/* OPT-105097 START */
+(function (self) {
+    'use strict';
+
+    var builderId = 14308;
+    var variationId = Insider.campaign.userSegment.getActiveVariationByBuilderId(builderId);
+    var classes = {
+        style: 'ins-style-' + variationId,
+        outer: 'ins-banner-outer-' + variationId,
+        inner: 'ins-banner-inner-' + variationId,
+        goal: 'sp-custom-' + variationId + '-1',
+    };
+
+    var selectors = Object.keys(classes).reduce(function (createdSelector, key) {
+        createdSelector[key] = '.' + classes[key];
+
+        return createdSelector;
+    }, {});
+
+    var productsList = [
+        'product1223956', 'product1223957', 'product1222989', 'product1222910', 'product1180945', 'product1181716',
+        'product1219466', 'product1219465', 'product1223860', 'product1223856', 'product1223854', 'product1223843',
+        'product1223842', 'product1223678', 'product1223677', 'product1223676', 'product1223522', 'product1223186',
+        'product1223185', 'product1223095', 'product1222022', 'product1222013', 'product1222012', 'product1222011',
+        'product1222010', 'product1221985', 'product1221831', 'product1221829', 'product1221826', 'product1221479',
+        'product1221466', 'product1221298', 'product1221296', 'product1221295', 'product1221294', 'product1221291',
+        'product1221290', 'product1221288', 'product1220438', 'product1220437', 'product1220144', 'product1220143',
+        'product1219888', 'product1219887', 'product1219864', 'product1219862', 'product1219199', 'product1219198',
+        'product1219196', 'product1219174', 'product1219039', 'product1219037', 'product1219033', 'product1218813',
+        'product1218812', 'product1218811', 'product1218810', 'product1218466', 'product1218415', 'product1218382',
+        'product1218146', 'product1218145', 'product1218132', 'product1218131', 'product1218123', 'product1218122',
+        'product1218121', 'product1218118', 'product1218117', 'product1217453', 'product1217441', 'product1217439',
+        'product1217421', 'product1217414', 'product1217314', 'product1217173', 'product1217059', 'product1216421',
+        'product1216399', 'product1216398', 'product1216297', 'product1216295', 'product1216288', 'product1216243',
+        'product1216240', 'product1216191', 'product1216001', 'product1215683', 'product1215436', 'product1215208',
+        'product1214983', 'product1214837', 'product1214723', 'product1214510', 'product1214500', 'product1213850',
+        'product1213777', 'product1213103', 'product1212258', 'product1212253', 'product1211816', 'product1211769',
+        'product1211374', 'product1211369', 'product1211368', 'product1211367', 'product1211356', 'product1211082',
+        'product1211080', 'product1210949', 'product1210944', 'product1210931', 'product1210781', 'product1209954',
+        'product1209944', 'product1209309', 'product1206928', 'product1206161', 'product1205944', 'product1205796',
+        'product1205654', 'product1205592', 'product1204273', 'product1204269', 'product1204174', 'product1204044',
+        'product1203948', 'product1203435', 'product1203426', 'product1200546', 'product1200545', 'product1200543',
+        'product1200540', 'product1195437', 'product1195436', 'product1195398', 'product1195396', 'product1195395',
+        'product1195327', 'product1195326', 'product1195325', 'product1195324', 'product1190632', 'product1190629',
+        'product1190620', 'product1190619', 'product1190516', 'product1190514', 'product1190287', 'product1190283',
+        'product1187478', 'product1187477', 'product1187476', 'product1187475', 'product1187473', 'product1187026',
+        'product1185333', 'product1185315', 'product1181902', 'product1181899', 'product1181892', 'product1181884',
+        'product1181510', 'product1181503', 'product1180767', 'product1180360', 'product1180355', 'product1180348',
+        'product1180344', 'product1180333', 'product1180332', 'product1180330', 'product1180327', 'product1180325',
+        'product1180319', 'product1180317', 'product1179969', 'product1179137', 'product1179134', 'product1179124',
+        'product1179123', 'product1178328', 'product1177616', 'product1176268', 'product1176266', 'product1176264',
+        'product1176235', 'product1175763', 'product1174924', 'product1174078', 'product1168299', 'product1168297',
+        'product1168296', 'product1168295', 'product1165767', 'product1165403', 'product1158093', 'product1156285',
+        'product1144500', 'product1137053', 'product1133958', 'product1133957', 'product1133956', 'product1129645',
+        'product1123641', 'product1108959', 'product1073978', 'product1223087', 'product1222014', 'product1220099',
+        'product1218137', 'product1216282', 'product1223179', 'product1218143', 'product1218135', 'product1218150',
+        'product1219247', 'product1217315', 'product1205753', 'product1218149', 'product1216242', 'product1218148',
+        'product1213306', 'product1223091', 'product1205755', 'product1220140', 'product1218129', 'product1220102',
+        'product1218418', 'product1223094', 'product1223093', 'product1222997', 'product1221559', 'product1221442',
+        'product1220054', 'product1220053', 'product1218814', 'product1218467', 'product1217452', 'product1217451',
+        'product1217440', 'product1217434', 'product1217423', 'product1217422', 'product1217058', 'product1214493',
+        'product1212261', 'product1212260', 'product1212259', 'product1212257', 'product1212255', 'product1203433',
+        'product1195401', 'product1181887', 'product1181886', 'product1180356', 'product1180353', 'product1180349',
+        'product1180347', 'product1180324', 'product1180322', 'product1180321', 'product1180320', 'product1180318',
+        'product1179240', 'product1188877', 'product1221832', 'product1222004', 'product1221470', 'product1224330',
+        'product1224329', 'product1224326', 'product1223181', 'product1223180', 'product1223092', 'product1223090',
+        'product1223089', 'product1222845', 'product1222844', 'product1221417', 'product1220405', 'product1220400',
+        'product1219038', 'product1218434', 'product1216396', 'product1214508', 'product1214140', 'product1212256',
+        'product1211817', 'product1209310', 'product1206872', 'product1206871', 'product1205809', 'product1203431',
+        'product1203425', 'product1187479', 'product1181896', 'product1181893', 'product1181885', 'product1181515',
+        'product1181504', 'product1180346', 'product1179128', 'product1179126', 'product1179125', 'product1175459',
+        'product1174923', 'product1158101', 'product1139509', 'product1096030', 'product1221464', 'product1206873',
+        'product1220167', 'product1223853', 'product1223846', 'product1222996', 'product1221984', 'product1219042',
+        'product1217411', 'product1216397', 'product1216287', 'product1214509', 'product1213307', 'product1211771',
+        'product1209875', 'product1209694', 'product1206870', 'product1190515', 'product1180358', 'product1180343',
+        'product1180342', 'product1179241', 'product1179122', 'product1176270', 'product1176265', 'product1221597',
+        'product1224124', 'product1224122', 'product1224121', 'product1222839', 'product1221463', 'product1221414',
+        'product1220422', 'product1214982', 'product1214512', 'product1214511', 'product1214501', 'product1208530',
+        'product1203430', 'product1191283', 'product1187474', 'product1179133', 'product1176269', 'product1169127',
+        'product1165845', 'product1067979', 'product1207191', 'product1205754', 'product1170313', 'product1220421',
+        'product1220393', 'product1220101', 'product1214496', 'product1214135', 'product1205901', 'product1174925',
+        'product1166176', 'product1212680', 'product1221477', 'product1181714', 'product1223859', 'product1223521',
+        'product1221598', 'product1221469', 'product1216241', 'product1211375', 'product1152175', 'product1220392',
+        'product1215958', 'product1214136', 'product1211372', 'product1208545', 'product1205808', 'product1219106',
+        'product1218115', 'product1200505', 'product1219107', 'product1221431', 'product1220451', 'product1220407',
+        'product1218120', 'product1217721', 'product1200503', 'product1181486', 'product1181484', 'product1144334',
+        'product1220415', 'product1218416', 'product1215934', 'product1215142', 'product1221465', 'product1217765',
+        'product1186252', 'product1221828', 'product1205758', 'product1223850', 'product1219032', 'product1218141',
+        'product1217174', 'product1221564', 'product1221467', 'product1221440', 'product1215205', 'product1209533',
+        'product1206692', 'product1205649', 'product1221415', 'product1191176', 'product1176260', 'product1219179',
+        'product1218079', 'product1213869', 'product1174954', 'product1217722', 'product1205759', 'product1222203',
+        'product1223195', 'product1221478', 'product1188878', 'product1178793', 'product1223857', 'product1223184',
+        'product1221846', 'product1221844', 'product1221429', 'product1220418', 'product1220401', 'product1220142',
+        'product1217225', 'product1211819', 'product1211818', 'product1208516', 'product1206851', 'product1206690',
+        'product1205807', 'product1203956', 'product1203421', 'product1200537', 'product1200531', 'product1200508',
+        'product1180326', 'product1157013', 'product1217317', 'product1219041', 'product1209915', 'product1211768',
+        'product1221476', 'product1215410', 'product1220411', 'product1220410', 'product1220404', 'product1220403',
+        'product1220399', 'product1220398', 'product1220394', 'product1215790', 'product1200533', 'product1221416',
+        'product1181483', 'product1208550', 'product1181895', 'product1158105', 'product1205920', 'product1219178',
+        'product1214839', 'product1220858', 'product1221441', 'product1223088', 'product1205911', 'product1220413',
+        'product1220412', 'product1221468', 'product1222020', 'product1219043', 'product1170033', 'product1173097',
+        'product1180948', 'product1205963', 'product1200521', 'product1211574', 'product1219700', 'product1195308',
+        'product1211364', 'product1216286', 'product1223525', 'product1219036', 'product1211350', 'product1205914',
+        'product1215468', 'product1219699', 'product1211606', 'product1205943', 'product1218155', 'product1219701',
+        'product1186250', 'product1177192', 'product1220423', 'product1224211', 'product1224210', 'product1203936',
+        'product1215462', 'product1211363', 'product1221973', 'product1205756', 'product1157012', 'product1218127',
+        'product1217087', 'product1224048', 'product1224332', 'product1216294', 'product1200539', 'product1211813',
+        'product1219393', 'product1198295', 'product1203972', 'product1224212', 'product1211770', 'product1208519',
+        'product1194935', 'product1215959', 'product1205815', 'product1205814', 'product1221471', 'product1205959',
+        'product1211349', 'product1205864', 'product1222843', 'product1221488', 'product1223524', 'product1215463',
+        'product1205806', 'product1223178', 'product1179132', 'product1211814', 'product1213870', 'product1215180',
+        'product1205863', 'product1174076', 'product1219108', 'product1205670', 'product1223197', 'product1224331',
+        'product1224327', 'product1211358', 'product1223849', 'product1222742', 'product1208551', 'product1204247',
+        'product1221474', 'product1215467', 'product1204755', 'product1209311', 'product1206195', 'product1211062',
+        'product1211575', 'product1186249', 'product1211345', 'product1219861', 'product1224328', 'product1224123',
+        'product1208503', 'product1186515', 'product1185334', 'product1214495', 'product1223196', 'product1215434',
+        'product1180323', 'product1214131', 'product1200532', 'product1215435', 'product1210950', 'product1220141',
+        'product1219190', 'product1214360', 'product1222000', 'product1220110', 'product1179237', 'product1203928',
+        'product1218682', 'product1215432', 'product1220416', 'product1218419', 'product1208566', 'product1205688',
+        'product1216736', 'product1222890', 'product1223346', 'product1220100', 'product1223348', 'product1203929',
+        'product1221993', 'product1220409', 'product1220402', 'product1220406', 'product1215291', 'product1211812',
+        'product1213663', 'product1223852', 'product1219187', 'product1224213', 'product1208510', 'product1221563',
+        'product1205913', 'product1221428', 'product1219192', 'product1224045', 'product1139569', 'product1221999',
+        'product1219191', 'product1200530', 'product1221236', 'product1221473', 'product1220420', 'product1178792',
+        'product1219105', 'product1220095', 'product1219035', 'product1221994', 'product1214361', 'product1221475',
+        'product1221998', 'product1145008', 'product1220094', 'product1216298', 'product1220745', 'product1218417',
+        'product1223851', 'product1205862', 'product1216283', 'product1211772', 'product1222003', 'product1221438',
+        'product1218708', 'product1219189', 'product1224209', 'product1204422', 'product1211065', 'product1222202',
+        'product1224046', 'product1221472', 'product1223952', 'product1214359', 'product1218662', 'product1208569',
+        'product1205865', 'product1210946', 'product1219040', 'product1205650', 'product1213109', 'product1208559',
+        'product1219186', 'product1223347', 'product1214320', 'product1205954', 'product1220093', 'product1219193',
+        'product1219181', 'product1208552', 'product1211362', 'product1216382', 'product1221205', 'product1190639',
+        'product1221633', 'product1215988', 'product1200827', 'product1185255', 'product1204242'
+    ];
+
+    self.init = function () {
+        if (!Insider.campaign.isControlGroup(variationId)) {
+            self.reset();
+            self.addStyle();
+            self.buildHTML();
+            self.setEvents();
+        } else {
+            Insider.dom('.product-box').each(function (index, productBox) {
+                var hasProductId =
+                    productsList.indexOf(Insider.dom('.product-box .product-image a', productBox)
+                        .attr('data-gtm-event-ext') || 0) > -1;
+
+                if (!Insider.storage.localStorage.get('sp-camp-' + variationId) && hasProductId) {
+                    Insider.campaign.custom.show(variationId);
+                }
+            });
+        }
+
+    };
+
+    self.reset = function () {
+        Insider.dom(selectors.style + ', ' + selectors.outer).remove();
+    };
+
+    self.addStyle = function () {
+        var style =
+            selectors.outer + '{' +
+                'font-size: 13px;' +
+                'padding: 4px;' +
+                'background-color: #090 !important;' +
+                'color: #fff;' +
+                'white-space: nowrap;' +
+            '}' +
+            selectors.inner + '{' +
+                'font-size: 17px !important;' +
+                'font-weight: 700;' +
+            '}' +
+            '@media (orientation: landscape) {' +
+                selectors.outer + '{' +
+                    'font-size: 11px !important;' +
+                '}' +
+                selectors.inner + '{' +
+                    'font-size: 14px !important;' +
+                '}' +
+            '}';
+
+        Insider.dom('<style>').addClass(classes.style).html(style).appendTo('head');
+    };
+
+    self.buildHTML = function () {
+        Insider.dom('.product-box').each(function (index, productBox) {
+            var productPrice = Insider.dom('.product-box-bottom .bottom .price-main .mm-price', productBox)
+                .attr('data-price');
+            var parsedPrice = parseFloat(productPrice) || 0;
+            var hasProductId = productsList.indexOf(Insider.dom('.product-box .product-image a', productBox)
+                .attr('data-gtm-event-ext') || 0) > -1;
+
+            if (productPrice && hasProductId) {
+                var discountPercentage = 15;
+                var html =
+                '<div class="' + classes.outer + ' ' + classes.goal + '">' +
+                    'Sepette <span class="' + classes.inner + '">' + ((100 - discountPercentage) * parsedPrice) / 100 + '  TL</span>' +
+                '</div>';
+
+                Insider.dom('.product-box-bottom .bottom .mm-club-box', productBox).append(html);
+
+                if (!Insider.storage.localStorage.get('sp-camp-' + variationId)) {
+                    Insider.campaign.custom.show(variationId);
+                }
+            }
+        });
+    };
+
+    self.setEvents = function () {
+        Insider.eventManager.once('touchend.ins:pagination:105097', 'ul.pagination', function () {
+            setTimeout(function () {
+                self.init();
+            }, 2500);
+        });
+    };
+
+    setTimeout(function () {
+        self.init();
+    }, 2000);
+})({});
+
+false;
+/* OPT-105097 END */

@@ -1,0 +1,18 @@
+.ins-best-seller-badge {}
+
+.ins-best-seller-badge {
+    position: absolute;
+    top: 0;
+    left: 0;
+    color: #20B8A0;
+    background-color: #D2F1EC;
+    padding: 6px 12px;
+    min-height: 26px;
+    max-height: 40px;
+    border-radius: 50px !important;
+    font-style: normal;
+    margin: 0 5px 5px 0;
+    font-size: .875rem;
+    line-height: 1;
+    font-weight: 600;
+}

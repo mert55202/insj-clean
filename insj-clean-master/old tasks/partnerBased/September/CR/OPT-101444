@@ -1,0 +1,712 @@
+/* OPT-86935 START */
+(function (self) {
+    var pushId = 1966;
+    var currency = Insider.systemRules.call('getCurrency');
+    var storageName = 'ins-push-cart-products-' + pushId;
+    var lastPaidProducts = Insider.storage.get(storageName) || [];
+
+    self.init = function () {
+        self.blockUserAdd();
+        self.setNotifyListener();
+    };
+
+    self.blockUserAdd = function () {
+        if (!Insider.__external.blockUserAddInited) {
+            Insider.__external.blockUserAdd = function (callback) {
+                var oldOpen = XMLHttpRequest.prototype.open;
+
+                XMLHttpRequest.prototype.open = function (method, url) {
+                    this.addEventListener('readystatechange', function () {
+                        if (this.responseType !== 'arraybuffer' && this.responseType !== 'blob' &&
+                            this.readyState === 4 && this.status === 200 && typeof callback === 'function') {
+                            callback(url, method, this.response);
+                        }
+                    });
+
+                    oldOpen.apply(this, arguments);
+
+                    var send = this.send;
+
+                    this.send = function () {
+                        if (url.indexOf('price/user/add') <= -1 && url.indexOf('price/user/remove') <= -1) {
+                            return send.apply(this, arguments);
+                        }
+                    };
+                };
+            };
+
+            Insider.__external.blockUserAdd();
+            Insider.__external.blockUserAddInited = true;
+        }
+    };
+
+    self.sendUserAddRequest = function (productId) {
+        var partnerName = Insider.partner.name;
+
+        var body = {
+            spUID: Insider.getUserId(),
+            productId: productId,
+            currency: currency,
+            campaignId: pushId,
+            partner: partnerName,
+        };
+
+        fetch('https://carrier.useinsider.com/v2/web-push/price/user/add', {
+            headers: {
+                'content-type': 'application/json',
+                'partner': partnerName,
+            },
+            body: Insider.fns.stringify(body),
+            method: 'POST',
+            mode: 'cors',
+            credentials: 'omit'
+        });
+    };
+
+    self.sendUserRemoveRequest = function (currentProductIds) {
+        var partnerName = Insider.partner.name;
+
+        var body = {
+            spUID: Insider.getUserId(),
+            productIds: currentProductIds,
+            campaignId: pushId,
+            partner: partnerName,
+        };
+
+        fetch('https://carrier.useinsider.com/v2/web-push/price/user/remove', {
+            headers: {
+                'content-type': 'application/json',
+                'partner': partnerName,
+            },
+            body: Insider.fns.stringify(body),
+            method: 'POST',
+            mode: 'cors',
+            credentials: 'omit'
+        });
+    };
+
+    self.setNotifyListener = function () {
+        Insider.eventManager.once('cart:amount:update.86935', function () {
+            var paidProducts = Insider.storageAccessor.paidProducts();
+            var paidProductIds = [];
+            var removedProductIds = [];
+
+            paidProducts.forEach (function (product) {
+                paidProductIds.push(product.id);
+
+                if (lastPaidProducts.indexOf(product.id) < 0) {
+                    lastPaidProducts.push(product.id);
+
+                    self.sendUserAddRequest(product.id);
+                }
+            });
+
+            var filteredProductsIds = lastPaidProducts.filter(function (productId) {
+                paidProductIds.indexOf(productId) < 0 && removedProductIds.push(productId);
+
+                return paidProductIds.indexOf(productId) > -1;
+            });
+
+            lastPaidProducts = filteredProductsIds;
+
+            removedProductIds.length && self.sendUserRemoveRequest(removedProductIds);
+
+            Insider.storage.set({
+                name: storageName,
+                value: lastPaidProducts,
+                expires: 365
+            });
+        });
+    };
+
+    self.init();
+})({});
+/* OPT-86935 END */
+
+/* OPT-81874 START */
+Insider.fns.onElementLoaded('.ins-instory', function () {
+    Insider.dom('.ins-wrap-story').nodes.forEach(function (story) {
+        Insider.dom(story).attr('title', 'You\'ll be redirect to ' +
+            Insider.dom('.ins-story-text', story).text().trim() + ' page.');
+    });
+}).listen();
+
+Insider.__external.ajaxListener = function (callback) {
+    'use strict';
+
+    var oldOpen = XMLHttpRequest.prototype.open;
+
+    XMLHttpRequest.prototype.open = function (method, url) {
+        this.addEventListener('readystatechange', function () {
+            if (this.responseType !== 'arraybuffer' && this.responseType !== 'blob'
+                && this.readyState === 4 && this.status === 200 && typeof callback === 'function') {
+                callback(url, this.response, method);
+            }
+        });
+
+        oldOpen.apply(this, arguments);
+    };
+};
+
+Insider.__external.changeLocationConfig = function (options) {
+    var activeVariationId = Insider.campaign.userSegment.segments[options.builderId];
+
+    if (!activeVariationId) {
+        return false;
+    }
+
+    function changeLocation(variationId) {
+        var camp = Insider.campaign.get(variationId) || {};
+        var ps = camp.pageSettings || camp.ps || {};
+        var locationConfig = ps.locationConfig || {};
+
+        if (options.selectedElement) {
+            locationConfig.selectedElement = options.selectedElement;
+        }
+
+        if (options.insertAction) {
+            locationConfig.insertAction = options.insertAction;
+        }
+    }
+
+    Insider.campaign.isControlGroup(activeVariationId)
+        ? changeLocation(Insider.campaign.getFirstVariationByBuilderId(options.builderId).vi)
+        : changeLocation(activeVariationId);
+
+    return true;
+};
+
+Insider.__external.sendCustomGoal = function (builderId, goalId, checkGoalExistence) {
+    var goalOfCamp = Insider.goalBuilder.getGoalBuildersByBuilderId(builderId)[goalId];
+    var variationId = Insider.campaign.userSegment.get()[builderId];
+    var storageNameOfGoal = 'sp-goal-' + variationId + '-' + goalId;
+
+    if (typeof goalOfCamp === 'undefined' ||
+        (checkGoalExistence && Insider.storage.get(storageNameOfGoal, 'localStorage', true) !== null)) {
+        return false;
+    }
+
+    goalOfCamp.goalList[0]['selectorString'] = 'true';
+    Insider.goalBuilder.addGoalTracking();
+};
+/* OPT-81874 END */
+/* OPT-57387 Start */
+Insider.__external.isVisitedCategoryOpt57387 = function (category, desiredDay) {
+    var storageName = 'ins-visited-' + category.toLowerCase() + '-category-last-' + desiredDay + '-days-opt57387';
+
+    if (Insider.systemRules.call('isOnCategoryPage') && Insider.storage.localStorage.get(storageName) === null &&
+        Insider.systemRules.call('getCategories').toString().toLowerCase().indexOf(category.toLowerCase()) > -1) {
+        Insider.storage.localStorage.set({
+            name: storageName,
+            value: true,
+            expires: desiredDay
+        });
+    } else if (Insider.systemRules.call('isOnAfterPaymentPage')) {
+        Insider.storage.localStorage.set({
+            name: storageName,
+            value: false,
+            expires: (JSON.parse(localStorage.getItem(storageName)) || {})._expires || desiredDay
+        });
+    }
+
+    return !!Insider.storage.localStorage.get(storageName);
+};
+/* OPT-57387 Start */
+/* OPT-74750 START */
+(function () {
+    if (Insider.systemRules.call('isOnAfterPaymentPage')) {
+        var purchaseTime = Insider.dateHelper.getTime();
+        var customDataLayer = Insider.fns.clone(dataLayer).reverse();
+        var storageName = 'ins-purchase-7-brand-59289';
+        var storageData = Insider.storage.localStorage.get(storageName) || {
+            brand: {},
+            subcategory: {},
+            category: {}
+        };
+
+        var products = [];
+
+        customDataLayer.some(function (data) {
+            products = (((data || {}).ecommerce || {}).purchase || {}).products || [];
+
+            return products.length > 0;
+        });
+
+        if (products.length > 0) {
+            products.forEach(function (product) {
+                storageData.brand[product.brand] = purchaseTime;
+                storageData.subcategory[product.dimension17] = purchaseTime;
+                storageData.category[product.category] = purchaseTime;
+            });
+
+            Insider.storage.localStorage.set({
+                name: storageName,
+                value: storageData,
+                expires: 365
+            });
+        }
+    }
+})();
+/* OPT-74750 END */
+
+/* OPT-68821 START */
+Insider.__external.checkUrlParameterOPT68821 = function (parameter, value) {
+    /* OPT-72256 */
+    var storageName = 'ins-url-visit-attribute-opt68821';
+    var storageData = Insider.storage.localStorage.get(storageName) || {};
+    var keyName = parameter + '=' + value; /* OPT-72256 */
+
+    if (Insider.fns.getParameter(parameter).indexOf(value) > -1) { /* OPT-91314 */
+        /* OPT-72256 */
+        storageData[keyName] = true;
+
+        Insider.storage.localStorage.set({
+            name: storageName,
+            value: storageData,
+            expires: 15
+        });
+    }
+
+    return storageData[keyName] || false;
+};
+/* OPT-68821 END */
+
+/* OPT-73858 Start */
+(function (self) {
+    var visitedBrands = [];
+    var targetBrands = ['nike', 'adidas', 'fila', 'converse', 'vans', 'reebok', 'champion', 'puma'];
+    var isOnProduct = Insider.systemRules.call('isOnProductPage');
+    var isOnCategory = Insider.systemRules.call('isOnCategoryPage');
+    var productBrand = '';
+
+    self.init = function () {
+        /* OPT-74922 START*/
+        visitedBrands = Insider.fns.parse(self.getStorage(self.getStorageName('unified-brands'))) || [];
+
+        if (isOnProduct) {
+            (window || {}).dataLayer.forEach(function (data) {
+                if (data.ecommerce !== undefined) {
+                    productBrand = ((data || {}).ecommerce || {}).detail || {};
+                }
+            });
+            self.setStorage(productBrand.products[0].brand);
+            self.checkBrandStorages();
+        }
+
+        if (isOnCategory) {
+            productBrand = ((Insider.systemRules.call('getCategories')[0] || '').split(' ')[0] || '').toLowerCase(); /* OPT-79069 */
+            self.setStorage(productBrand);
+            self.checkBrandStorages();
+        }
+        /* OPT-74922 END*/
+    };
+
+    self.getStorage = function (name) {
+        return Insider.storage.localStorage.get(name);
+    };
+
+    self.getStorageName = function (brand) {
+        return 'ins-visited-' + brand + '-in-last-15-days-74922'; /* OPT-74922 */
+    };
+
+    self.setStorage = function (brand, data) {
+        Insider.storage.localStorage.set({
+            name: self.getStorageName(brand),
+            value: data ? Insider.fns.stringify(data) : true,
+            expires: 15
+        });
+    };
+
+    self.checkBrandStorages = function () {
+        targetBrands.forEach(function (brand) {
+            if (self.getStorage(self.getStorageName(brand)) && visitedBrands.indexOf(brand) === -1) {
+                visitedBrands.push(brand);
+            }
+        });
+
+        self.setStorage('unified-brands', visitedBrands);
+    };
+
+    self.init();
+})({});
+/* OPT-73858 End */
+
+/* OPT-78419 Start */
+Insider.__external.visitedMarcas78419 = function (brands, brandGroup) {
+    var dataLayer = (Insider.utils.getDataFromDataLayer('ecommerce') || {});
+    var brand = ((((dataLayer.detail || dataLayer.click || {}).products || [])[0] || {}).brand || '').toLowerCase();
+
+    var storageObject = Insider.storage.localStorage.get('ins-visited-marcas-OPT-78419') || {
+        moda: 0,
+        ninos: 0,
+        dep: 0
+    };
+
+    if (Insider.systemRules.call('isOnProductPage') && brand !== '' && brands.indexOf(brand) !== -1) {
+        var expireDate = Insider.dateHelper.addDay(15).getTime();
+
+        storageObject[brandGroup] = expireDate;
+
+        Insider.storage.localStorage.set({
+            name: 'ins-visited-marcas-OPT-78419',
+            value: storageObject,
+            expires: storageObject.brands
+        });
+    }
+
+    return storageObject || {};
+};
+/* OPT-78419 End */
+
+/* OPT-78420 START */
+Insider.__external.purchase7Brand59289 = function (calledProduct) {
+    var storageData = (Insider.storage.localStorage.get('ins-purchase-7-brand-59289') || {}).brand || {};
+    var productBrands = Object.keys(storageData);
+    var products = calledProduct || [];
+    var currentTime = Insider.dateHelper.getTime();
+    var isBrandsBought = products.some(function (product) {
+        return productBrands.some(function (productBrand) {
+            return productBrand.toLowerCase().indexOf(product.toLowerCase()) > -1 &&
+                (currentTime - storageData[productBrand]) < (90 * 24 * 60 * 60 * 1000); /* OPT-90994 */
+        });
+    });
+
+    return isBrandsBought;
+};
+/* OPT-78420 END */
+
+/* OPT-78818 START */
+(function (self) {
+    var storageName = 'ins-persona-behaviors-opt78818';
+    var isMobile = Insider.browser.isMobile();
+
+    var personaBehavior = {
+        discountChaser: false,
+        researcher: false,
+        procrastinator: false,
+        inspirationSeekers: false,
+        powerShopper: false,
+        highValueCustomer: false,
+        lastMinuteShopper: false,
+        impulsiveShopper: false,
+        browser: false,
+        highReturner: false,
+        respondsWell: false,
+        searchUsed: false,
+        cartProductRemoved: false,
+        categoryVisitCount: 0,
+        productVisitCount: 0,
+        visitedProductIds: [],
+        visitedCategories: [],
+        purchasedProductIds: [],
+        purchasedProductCategories: [],
+        addedToCartSessionId: '',
+        currentSessionPayment: '',
+        currentSession: '',
+        currentSessionDate: ''
+    };
+
+    var allPageSelectors = {
+        eventType: isMobile ? 'touchend' : 'click',
+        searchbar: isMobile ? '.search-mobile__results' : '.search-desktop__results.container',
+        addToCartProductPage: '.btn.main-button-component',
+        addToCartCategoryPage: '.btn.btn--block.product-card__more-info-btn',
+        addToFavoriteButton: isMobile ? '.wish-list.wishlist' : '.wish-list.product__fav.product__fav--carrusel'
+    };
+
+    var sessionId = Insider.storage.session.get('tt_sessionId');
+    var totalAmount = 0;
+    var productsVisited = {};
+    var productsPurchased = {};
+    var categoriesVisited = {};
+    var purchasedCategories = {};
+    var purchasedProducts = Insider.storage.localStorage.get('userpaids') || [];
+    var paidProductsStorage = Insider.storage.localStorage.get('paid-products') || [];
+    var paymentDone = purchasedProducts.length > 0;
+    var isOnCategoryPage = Insider.systemRules.call('isOnCategoryPage');
+    var isOnProductPage = Insider.systemRules.call('isOnProductPage');
+    var isOnCartPage = Insider.systemRules.call('isOnCartPage');
+    var isOnAfterPaymentPage = Insider.systemRules.call('isOnAfterPaymentPage');
+    var allPages = true;
+
+    self.init = function () {
+        personaBehavior = Insider.storage.get(storageName) || personaBehavior;
+
+        self.checkConditions();
+    };
+
+    self.checkConditions = function () {
+        if (isOnAfterPaymentPage) {
+            personaBehavior = Insider.storage.get(storageName) || personaBehavior;
+
+            purchasedProducts.forEach(function (product) {
+                totalAmount += product.price;
+
+                personaBehavior.purchasedProductIds.push(Number(product.id));
+                personaBehavior.purchasedProductCategories.push(product.cats);
+            });
+
+            personaBehavior.purchasedProductIds.forEach(function (id) {
+                productsPurchased[id] = (productsPurchased[id] || 0) + 1;
+            });
+
+            personaBehavior.purchasedProductCategories.forEach(function (id) {
+                purchasedCategories[id] = (purchasedCategories[id] || 0) + 1;
+            });
+
+            if (personaBehavior.searchUsed === true) {
+                personaBehavior.researcher = true;
+            }
+
+            if (totalAmount > 50) {
+                personaBehavior.inspirationSeekers = true;
+            }
+
+            if (Object.values(productsPurchased).some(function (productCount) {
+                return productCount > 2;
+            })) {
+                personaBehavior.inspirationSeekers = true;
+            }
+
+            if (personaBehavior.addedToCartSessionId === sessionId) {
+                personaBehavior.inspirationSeekers = true;
+            }
+
+            if (purchasedProducts.some(function (product) {
+                return !(product.originalPrice === product.price);
+            })) {
+                personaBehavior.powerShopper = true;
+            }
+
+            if (Object.values(purchasedCategories).some(function (productCount) {
+                return productCount > 2;
+            })) {
+                personaBehavior.highValueCustomer = true;
+            }
+
+            if (Date.now() - personaBehavior.currentSessionDate < 600000) {
+                personaBehavior.lastMinuteShopper = true;
+            }
+
+            if (personaBehavior.currentSessionPayment.length > 1 && personaBehavior.currentSessionPayment !==
+                sessionId) {
+                personaBehavior.highReturner = true;
+            }
+
+            self.setStorage();
+        }
+
+        if (isOnProductPage) {
+            personaBehavior = Insider.storage.get(storageName) || personaBehavior;
+
+            personaBehavior.visitedProductIds.push(Number(Insider.systemRules.getCurrentProduct().id));
+
+            personaBehavior.visitedProductIds.forEach(function (id) {
+                productsVisited[id] = (productsVisited[id] || 0) + 1;
+            });
+
+            if (personaBehavior.searchUsed === true) {
+                personaBehavior.productVisitCount++;
+
+                if (personaBehavior.productVisitCount > 2) {
+                    personaBehavior.researcher = true;
+                }
+            }
+
+            if (Object.values(productsVisited).some(function (productCount) {
+                return productCount > 2;
+            })) {
+                personaBehavior.researcher = true;
+            }
+
+            if (self.setUniqueArray(personaBehavior.visitedProductIds) > 2) {
+                if (!paymentDone) {
+                    personaBehavior.procrastinator = true;
+                }
+
+                personaBehavior.impulsiveShopper = true;
+            }
+
+            Insider.eventManager.once(allPageSelectors.eventType + '.ins:add:to:cart:product:78138',
+                allPageSelectors.addToCartProductPage,
+                function () {
+                    personaBehavior = Insider.storage.get(storageName) || personaBehavior;
+
+                    if (personaBehavior.cartProductRemoved) {
+                        personaBehavior.procrastinator = true;
+                    }
+
+                    personaBehavior.addedToCartSessionId = sessionId;
+
+                    self.setStorage();
+                });
+
+            Insider.eventManager.once(allPageSelectors.eventType + '.ins:add:to:favorite:product:78138',
+                allPageSelectors.addToFavoriteButton,
+                function () {
+                    personaBehavior.powerShopper = true;
+
+                    self.setStorage();
+                });
+
+            self.setStorage();
+        }
+
+        if (isOnCategoryPage) {
+            personaBehavior = Insider.storage.get(storageName) || personaBehavior;
+
+            personaBehavior.visitedCategories.push(Insider.fns.parseURL().pathname.replace('/', ''));
+
+            personaBehavior.visitedCategories.forEach(function (category) {
+                categoriesVisited[category] = (categoriesVisited[category] || 0) + 1;
+            });
+
+            if (Object.values(categoriesVisited).some(function (categoryCount) {
+                return categoryCount > 2;
+            })) {
+                personaBehavior.researcher = true;
+            }
+
+            Insider.eventManager.once(allPageSelectors.eventType + '.ins:add:to:cart:category:78138',
+                allPageSelectors.addToCartCategoryPage,
+                function () {
+                    personaBehavior = Insider.storage.get(storageName) || personaBehavior;
+
+                    if (personaBehavior.cartProductRemoved) {
+                        personaBehavior.procrastinator = true;
+                    }
+
+                    personaBehavior.addedToCartSessionId = sessionId;
+
+                    self.setStorage();
+                });
+
+            self.setStorage();
+        }
+
+        if (isOnCartPage) {
+            personaBehavior = Insider.storage.get(storageName) || personaBehavior;
+
+            Insider.eventManager.once(allPageSelectors.eventType + '.remove:product:opt78818',
+                '.click_and_collect_cart_item__units-group button[aria-label="Quitar un item de la cesta"]',
+                function () {
+                    personaBehavior.cartProductRemoved = true;
+
+                    self.setStorage();
+                });
+        }
+
+        if (allPages) {
+            personaBehavior = Insider.storage.get(storageName) || personaBehavior;
+
+            if (paidProductsStorage.length > 0 && !isOnCartPage && !isOnAfterPaymentPage) {
+                if ((paidProductsStorage).some(function (product) {
+                    return !(product.id === Insider.systemRules.getCurrentProduct().id);
+                })) {
+                    personaBehavior.procrastinator = true;
+                }
+            }
+
+            if (Insider.fns.hasParameter('/ofertas') ||
+                Insider.dom('.product__price--sheet > .product__price--old').exists() ||
+                (paidProductsStorage).some(function (linkElement) {
+                    return !(linkElement.originalPrice === linkElement.price);
+                })) {
+                personaBehavior.discountChaser = true;
+            }
+
+            if (personaBehavior.purchasedProductIds.length > 0 || (personaBehavior.currentSession.length > 1 &&
+                    personaBehavior.currentSession !== sessionId)) {
+                personaBehavior.powerShopper = true;
+
+                if (isOnAfterPaymentPage) {
+                    personaBehavior.currentSessionPayment = sessionId;
+                }
+            }
+
+            if (Date.now() - personaBehavior.currentSessionDate < 604800000) {
+                personaBehavior.highReturner = true;
+            }
+
+            if (personaBehavior.currentSession !== sessionId) {
+                personaBehavior.currentSessionDate = Date.now();
+                personaBehavior.currentSession = sessionId;
+            }
+
+            if (Date.now() - personaBehavior.currentSessionDate > 180000 && !paymentDone) {
+                personaBehavior.browser = true;
+            }
+
+            if (Insider.fns.hasParameter('utm_source=newsletter')) {
+                personaBehavior.respondsWell = true;
+            }
+
+            self.setStorage();
+
+            window.addEventListener('blur', function () {
+                personaBehavior = Insider.storage.get(storageName) || personaBehavior;
+
+                personaBehavior.procrastinator = true;
+
+                self.setStorage();
+            });
+
+            Insider.eventManager.once(allPageSelectors.eventType + '.ins:search:bar:used:78138',
+                allPageSelectors.searchbar, function () {
+                    personaBehavior = Insider.storage.get(storageName) || personaBehavior;
+
+                    personaBehavior.searchUsed = true;
+                    personaBehavior.researcher = true;
+
+                    self.setStorage();
+                });
+        }
+    };
+
+    self.setStorage = function () {
+        Insider.storage.set({
+            name: storageName,
+            value: personaBehavior,
+            expires: Insider.dateHelper.addDay(30)
+        }, 'localStorage', false);
+    };
+
+    self.setUniqueArray = function (arrayElement) {
+        return new Set(arrayElement).size;
+    };
+
+    self.init();
+})({});
+/* OPT-78818 END */
+
+/* OPT-101444 START */
+(function () {
+    'use strict';
+
+    if (Insider.systemRules.call('isOnCategoryPage')) {
+        var categoryInfo = {
+            urban: ['ins-visited-urban-last-60-days-opt101444', 'running', 'fitness', 'gimnasio',
+                'bicicletas-estaticas', 'bicicletas-elipticas', 'bicicletas-spinning', 'cintas-de-correr', 'mallas',
+                'camisetas-running', 'pesas'],
+            casual: ['ins-visited-casual-last-60-days-opt101444', 'moda', 'zapatillas-de-vestir', 'casual', 'camisetas',
+                'sudaderas', 'pantalones'],
+            outdoor: ['ins-visited-outdoor-last-60-days-opt101444', 'bicicletas', 'ciclismo', 'trekking', 'montana'],
+            offers: ['ins-visited-offers-last-60-days-opt101444', 'ofertas', 'promo', 'rebajas']
+        };
+
+        Object.values(categoryInfo).forEach(function (mainCategories) {
+            mainCategories.forEach(function (subCategory) {
+                if (Insider.fns.hasParameter(subCategory)) {
+                    Insider.storage.localStorage.set({
+                        name: mainCategories[0],
+                        value: true,
+                        expires: 60
+                    });
+                }
+            });
+        });
+    }
+})({});
+/* OPT-101444 END */
+
+!!Insider.storage.localStorage.get('ins-visited-urban-last-60-days-opt101444'); /* OPT-101444 */

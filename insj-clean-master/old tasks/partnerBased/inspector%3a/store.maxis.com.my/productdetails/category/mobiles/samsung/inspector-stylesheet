@@ -1,0 +1,4 @@
+.ins-custom-credit-text-undefined {
+    padding-left: 1.25rem !important;
+    font-weight: 400 !important;
+}

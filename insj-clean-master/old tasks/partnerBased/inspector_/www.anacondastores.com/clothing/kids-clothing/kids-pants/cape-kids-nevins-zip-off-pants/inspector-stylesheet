@@ -1,0 +1,7 @@
+.ins-dnone {
+    display: none !important;
+}
+
+.ins-dblock {
+    /* display: block !important; */
+}

@@ -1,0 +1,1 @@
+(((Insider.utils.getDataFromDataLayer('ecommerce').detail || {}).products || [])[0] || {}).brand || ''; /* OPT-101091 */

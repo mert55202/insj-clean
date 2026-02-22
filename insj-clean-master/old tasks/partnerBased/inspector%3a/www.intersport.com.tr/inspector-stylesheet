@@ -1,0 +1,43 @@
+span.ins-price-discount {
+    padding: 0 10px;
+    border: 1px solid #e2e2e2;
+    background-color: #eaf3fe;
+    color: #11448f !important;
+    font-family: Helvetica,sans-serif;
+    font-size: 13px !important;
+    line-height: 23px !important;
+    font-weight: 400 !important;
+    border-radius: 20px;
+    -moz-border-radius: 20px;
+    -webkit-border-radius: 20px;
+}span.price-discount {}
+
+span.price-discount {
+    /* margin-left: 10px; */
+    padding: 0 10px;
+    border: 1px solid #e2e2e2;
+    background-color: #eaf3fe;
+    color: #11448f !important;
+    font-family: Helvetica,sans-serif;
+    font-size: 13px !important;
+    line-height: 23px !important;
+    font-weight: 400 !important;
+    border-radius: 20px;
+    -moz-border-radius: 20px;
+    -webkit-border-radius: 20px;
+}
+
+span.ins-price-ratio {
+    padding: 0 10px;
+    color: #fff !important;
+    font-family: Helvetica,sans-serif;
+    font-size: 13px !important;
+    line-height: 25px !important;
+    letter-spacing: .04em;
+    background-color: #034ea2;
+    font-weight: 700 !important;
+    border-radius: 20px;
+    -moz-border-radius: 20px;
+    -webkit-border-radius: 20px;
+    margin-left: 10px;
+}
